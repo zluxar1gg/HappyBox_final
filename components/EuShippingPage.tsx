@@ -21,6 +21,26 @@ export const EuShippingPage: React.FC<EuShippingPageProps> = ({ language, setLan
         window.scrollTo(0, 0);
     }, []);
 
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "Europe Direct Line",
@@ -28,7 +48,7 @@ export const EuShippingPage: React.FC<EuShippingPageProps> = ({ language, setLan
             titleHighlight: "DDP Air, Rail & Ocean Freight with VAT Paid from 0.1 kg",
             subtitle: <>Stop worrying about customs, import VAT, and supplier mistakes. We provide a secure bridge between your Chinese manufacturers and your EU destination - all duties and taxes paid upfront, no charges on delivery. No minimum weight requirement — we ship from <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 kg</span>.</>,
             introTitle: "EU-Wide DDP Customs Clearance: EORI Management, Import VAT Settlement, and Doorstep Delivery",
-            introText: "Whether you are shipping to Germany, France, Italy, Spain, Poland, or any other EU member state, HappyBox provides a streamlined logistics experience. We specialize in DDP (Delivered Duty Paid) shipping. What this means for you: the price you pay includes ocean/rail/air freight, customs clearance, and all import duties and VAT. No hidden fees, no surprise invoices from local tax authorities.",
+            introText: <>Whether you are shipping to Germany, France, Italy, Spain, Poland, or any other EU member state (we also run direct DDP routes to the {renderLink('uae', 'UAE')}, {renderLink('georgia', 'Georgia')}, and {renderLink('israel', 'Israel')}), HappyBox provides a streamlined logistics experience. We specialize in DDP (Delivered Duty Paid) shipping. What this means for you: the price you pay includes ocean/rail/air freight, customs clearance, and all import duties and VAT. No hidden fees, no surprise invoices from local tax authorities.</>,
             methodsTitle: "China to Europe Shipping Rates & Transit Times: Express Air (6–10 Days), Rail Express (18–24 Days) & Ocean (35–45 Days)",
             methods: [
                 {
@@ -65,12 +85,12 @@ export const EuShippingPage: React.FC<EuShippingPageProps> = ({ language, setLan
                 {
                     icon: Box,
                     title: "Order Consolidation",
-                    desc: "We collect goods from 1688, Alibaba, and Taobao at our Shenzhen warehouse and ship them as one cargo to reduce your costs."
+                    desc: <>We collect goods from {renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}, and {renderLink('taobao', 'Taobao')} at our {renderLink('warehousing', 'free Shenzhen warehouse')} and ship them as one cargo to reduce your costs.</>
                 },
                 {
                     icon: ShieldCheck,
                     title: "Strict Quality Inspection",
-                    desc: "We provide photos, videos, and technical checks before the cargo leaves China. If it's broken, it stays in China - not on a ship to Rotterdam."
+                    desc: <>We provide {renderLink('inspection', 'photos, videos, and technical checks')} before the cargo leaves China. If it's broken, it stays in China - not on a ship to Rotterdam.</>
                 },
                 {
                     icon: Zap,
@@ -87,8 +107,8 @@ export const EuShippingPage: React.FC<EuShippingPageProps> = ({ language, setLan
             fearsList: [
                 { q: "What if my supplier sends defective goods?", a: "Our Shenzhen warehouse is your quality buffer. We inspect every shipment with photos and technical checks before it leaves China. Defective items go back to the factory immediately." },
                 { q: "What if the cargo is lost or damaged?", a: "We provide All-Risk cargo insurance. If your goods are lost or damaged in transit, you receive a 100% refund of the declared value. No fine print." },
-                { q: "Am I too small for you?", a: <>Our minimums are accessible: from <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 kg</span> for Air and from 1 CBM for Sea. Startups and established brands get the same service level.</> },
-                { q: "What about Chinese holidays and EU port delays?", a: "Chinese New Year, Golden Week, and seasonal port congestion are predictable. We plan your shipment calendar around them so you never run out of stock." }
+                { q: "Am I too small for you?", a: <>Our minimums are accessible: from <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 kg</span> for Air and from 1 CBM for Sea. Startups, private buyers from {renderLink('poizon', 'Poizon')} or {renderLink('pinduoduo', 'Pinduoduo')}, and established brands get the same service level.</> },
+                { q: "What about Chinese holidays and EU port delays?", a: <>{renderLink('blog/chinese-holidays-calendar-2026', 'Chinese New Year, Golden Week')}, and seasonal port congestion are predictable. We plan your shipment calendar around them so you never run out of stock.</> }
             ],
             stepsTitle: "Step-by-Step EU Delivery Process: 4 Steps from Shenzhen Receiving to DHL/DPD Final Delivery",
             steps: [
@@ -106,7 +126,7 @@ export const EuShippingPage: React.FC<EuShippingPageProps> = ({ language, setLan
             titleHighlight: "Авиа, ж/д и морской фрахт DDP с оплатой НДС (VAT) от 0.1 кг",
             subtitle: <>Забудьте о таможне, НДС и ошибках поставщиков. Мы обеспечиваем надежный мост между китайскими фабриками и Европой - все налоги и пошлины включены в цену, никаких доплат при получении. Нет минимального веса — доставляем от <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 кг</span>.</>,
             introTitle: "Таможенная очистка DDP во всех 27 странах ЕС: оформление EORI, уплата ввозного НДС и доставка до двери",
-            introText: "Отправляете ли вы в Германию, Францию, Италию, Испанию, Польшу или любую другую страну ЕС - процесс остается стабильным. Мы специализируемся на доставке DDP (Delivered Duty Paid). Это значит, что цена включает фрахт, таможенную очистку и уплату всех ввозных пошлин и НДС. Никаких скрытых платежей или неожиданных счетов от местных налоговых органов.",
+            introText: <>Отправляете ли вы в Германию, Францию, Италию, Испанию, Польшу или любую другую страну ЕС (также доставляем в {renderLink('uae', 'ОАЭ')}, {renderLink('georgia', 'Грузию')} и {renderLink('israel', 'Израиль')}) — процесс остается стабильным. Мы специализируемся на доставке DDP (Delivered Duty Paid). Это значит, что цена включает фрахт, таможенную очистку и уплату всех ввозных пошлин и НДС. Никаких скрытых платежей или неожиданных счетов от местных налоговых органов.</>,
             methodsTitle: "Тарифы и сроки доставки в страны ЕС: экспресс-авиа (6–10 дней), ж/д экспресс (18–24 дня) и море (35–45 дней)",
             methods: [
                 {
@@ -143,12 +163,12 @@ export const EuShippingPage: React.FC<EuShippingPageProps> = ({ language, setLan
                 {
                     icon: Box,
                     title: "Консолидация заказов",
-                    desc: "Мы собираем товары с 1688, Alibaba и Taobao на нашем складе и отправляем их одним грузом для экономии на доставке."
+                    desc: <>Мы собираем товары с {renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')} и {renderLink('taobao', 'Taobao')} на нашем {renderLink('warehousing', 'бесплатном складе в Шэньчжэне')} и отправляем их одним грузом для экономии на доставке.</>
                 },
                 {
                     icon: ShieldCheck,
                     title: "Строгий контроль качества",
-                    desc: "Предоставляем фото, видео и технические проверки до отправки. Брак остается в Китае, а не плывет в Европу."
+                    desc: <>Проводим {renderLink('inspection', 'детальную проверку качества')} с фото, видео и техническими тестами до отправки. Брак остается в Китае, а не плывет в Европу.</>
                 },
                 {
                     icon: Zap,
@@ -165,8 +185,8 @@ export const EuShippingPage: React.FC<EuShippingPageProps> = ({ language, setLan
             fearsList: [
                 { q: "А что если поставщик пришлет брак?", a: "Наш склад в Шэньчжэне служит буфером качества. Мы проверяем каждую партию с фотоотчетами до отправки из Китая. Бракованный товар немедленно возвращается на фабрику." },
                 { q: "А что если груз потеряется или повредится?", a: "Мы предоставляем страховку от всех рисков (All-Risk). В случае порчи или утери груза в пути, вы получаете 100% возврат заявленной стоимости. Никакого мелкого шрифта." },
-                { q: "Я не слишком маленький клиент для вас?", a: <>У нас реалистичные минимумы: от <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 кг</span> для авиа и от 1 куба (CBM) для моря. И стартапы, и крупные бренды получают одинаково высокий уровень сервиса.</> },
-                { q: "А как же праздники и задержки в портах?", a: "Китайский Новый год, Золотая Неделя и пробки в портах можно предвидеть. Мы планируем календарь отправок так, чтобы у вас всегда был товар на складе." }
+                { q: "Я не слишком маленький клиент для вас?", a: <>У нас реалистичные минимумы: от <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 кг</span> для авиа и от 1 куба (CBM) для моря. И частные заказы с {renderLink('poizon', 'Poizon')} или {renderLink('pinduoduo', 'Pinduoduo')}, и стартапы, и крупные бренды получают одинаково высокий уровень сервиса.</> },
+                { q: "А как же праздники и задержки в портах?", a: <>{renderLink('blog/chinese-holidays-calendar-2026', 'Китайский Новый год, Золотую Неделю')} и пробки в портах можно предвидеть. Мы планируем календарь отправок так, чтобы у вас всегда был товар на складе.</> }
             ],
             stepsTitle: "Пошаговый алгоритм доставки в Европу: 4 шага от приемки в Шэньчжэне до вручения курьером DHL/DPD",
             steps: [

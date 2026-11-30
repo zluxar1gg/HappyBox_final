@@ -41,6 +41,38 @@ const PAGES_WITH_BREADCRUMBS_COMPONENT = new Set([
   "warehousing",
 ]);
 
+const ALL_AREA_SERVED = [
+  "US",
+  "EU",
+  "AE",
+  "RU",
+  "CA",
+  "AU",
+  "TH",
+  "ID",
+  "AR",
+  "ZA",
+  "GE",
+  "IL",
+];
+
+const PAGE_AREA_SERVED: Record<string, string[]> = {
+  usa: ["US"],
+  amazon: ["US"],
+  canada: ["CA"],
+  "amazon-canada": ["CA"],
+  eu: ["EU"],
+  uae: ["AE"],
+  russia: ["RU"],
+  thailand: ["TH"],
+  indonesia: ["ID"],
+  argentina: ["AR"],
+  "south-africa": ["ZA"],
+  georgia: ["GE"],
+  israel: ["IL"],
+  australia: ["AU"],
+};
+
 export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   currentPage,
   language,
@@ -69,6 +101,30 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
       addressRegion: "Guangdong",
       addressCountry: "CN",
     },
+    location: [
+      {
+        "@type": "Place",
+        name: "HappyBox Shenzhen Warehouse",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Yue Sheng 3rd Rd, Fuhai, Bao'an District",
+          addressLocality: "Shenzhen",
+          addressRegion: "Guangdong",
+          addressCountry: "CN",
+        },
+      },
+      {
+        "@type": "Place",
+        name: "HappyBox Guangzhou Warehouse",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Sanyuanli Ave & Xinshi Rd, Baiyun District",
+          addressLocality: "Guangzhou",
+          addressRegion: "Guangdong",
+          addressCountry: "CN",
+        },
+      },
+    ],
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -106,7 +162,7 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
         name: "HappyBox Logistics",
         url: BASE_URL,
       },
-      areaServed: ["US", "EU", "AE", "RU", "CA", "AU", "TH", "ID", "AR", "ZA", "GE", "IL"],
+      areaServed: PAGE_AREA_SERVED[currentPage] || ALL_AREA_SERVED,
       url: `${BASE_URL}${prefix}/${currentPage}`,
     };
   }

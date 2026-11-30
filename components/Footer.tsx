@@ -120,7 +120,10 @@ export const Footer: React.FC<FooterProps> = ({ language }) => {
         : 'A human service for real people with live support. China sourcing agent & worldwide freight forwarding.',
       office: isRu
         ? 'Главный офис: 27B, Nanjinyuan Building, Шэньчжэнь, Гуандун, Китай'
-        : 'Head Office: 27B, Nanjinyuan Building, Shenzhen, Guangdong, China'
+        : 'Head Office: 27B, Nanjinyuan Building, Shenzhen, Guangdong, China',
+      warehouses: isRu
+        ? 'Склады: Шэньчжэнь и Гуанчжоу'
+        : 'Warehouses: Shenzhen & Guangzhou'
     },
     marketplaces: {
       title: isRu ? 'Маркетплейсы Китая' : 'China Marketplaces',
@@ -209,8 +212,9 @@ export const Footer: React.FC<FooterProps> = ({ language }) => {
                 </a>
               </div>
               
-              <div className="text-xs text-gray-500 font-medium max-w-sm pt-2 border-t border-brand-blue/10 leading-relaxed">
-                📍 {footerSections.brand.office}
+              <div className="text-xs text-gray-500 font-medium max-w-sm pt-2 border-t border-brand-blue/10 leading-relaxed space-y-1">
+                <div>📍 {footerSections.brand.office}</div>
+                <div>📦 {footerSections.brand.warehouses}</div>
               </div>
             </div>
 

@@ -7,6 +7,7 @@ import { Language } from '../utils/translations';
 import { FloatingContact } from './FloatingContact';
 import { P1688AdvancedGuide } from './P1688AdvancedGuide';
 import { Breadcrumbs } from './Breadcrumbs';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 import { Search, CreditCard, ClipboardCheck, Package, Send, ShieldCheck, ArrowRight, Percent } from 'lucide-react';
 
 interface P1688PageProps {
@@ -20,6 +21,27 @@ export const P1688Page: React.FC<P1688PageProps> = ({ language, setLanguage, onB
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
 
     const content = {
         en: {
@@ -46,12 +68,12 @@ export const P1688Page: React.FC<P1688PageProps> = ({ language, setLanguage, onB
                 {
                     icon: ClipboardCheck,
                     title: "Quality Inspection",
-                    desc: "Goods arrive at our Shenzhen and Guangzhou warehouses. We inspect for defects, verify quantities against your order, and send you photos before anything is packed for shipping.",
+                    desc: <>Goods arrive at our Shenzhen and Guangzhou warehouses. We {renderLink('inspection', 'inspect for defects')}, verify quantities against your order, and send you photos before anything is packed for shipping.</>,
                 },
                 {
                     icon: Package,
                     title: "Storage & Consolidation",
-                    desc: "1688 suppliers ship fast but separately. We hold all your orders at our warehouse for up to 30 days at no cost, then consolidate everything into one shipment — regardless of how many suppliers you ordered from.",
+                    desc: <>1688 suppliers ship fast but separately. We {renderLink('warehousing', 'hold all your orders at our warehouse for up to 30 days at no cost')}, then consolidate everything into one shipment — regardless of how many suppliers you ordered from.</>,
                 },
                 {
                     icon: Send,
@@ -94,12 +116,12 @@ export const P1688Page: React.FC<P1688PageProps> = ({ language, setLanguage, onB
                 {
                     icon: ClipboardCheck,
                     title: "Инспекция качества",
-                    desc: "Как только товар поступает на наш склад в Шэньчжэне и Гуанчжоу, мы проверяем его на брак, сверяем количество и присылаем вам фотоотчет до финальной упаковки.",
+                    desc: <>Как только товар поступает на наш склад в Шэньчжэне и Гуанчжоу, мы {renderLink('inspection', 'проверяем его на брак')}, сверяем количество и присылаем вам фотоотчет до финальной упаковки.</>,
                 },
                 {
                     icon: Package,
                     title: "Хранение и консолидация",
-                    desc: "Поставщики с 1688 доставляют быстро, но каждый — своей посылкой. Мы бесплатно храним ваши заказы до 30 дней и объединяем их в одну общую партию, сколько бы поставщиков у вас ни было.",
+                    desc: <>Поставщики с 1688 доставляют быстро, но каждый — своей посылкой. Мы {renderLink('warehousing', 'бесплатно храним ваши заказы до 30 дней')} и объединяем их в одну общую партию, сколько бы поставщиков у вас ни было.</>,
                 },
                 {
                     icon: Send,
@@ -218,6 +240,12 @@ export const P1688Page: React.FC<P1688PageProps> = ({ language, setLanguage, onB
                             <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">{t.feeText}</p>
                         </div>
                     </div>
+
+                    <MarketplaceDestinations
+                        language={language}
+                        platformName="1688"
+                        onNavigate={onNavigate}
+                    />
 
                     <div className="text-center pb-8">
                         <button

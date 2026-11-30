@@ -22,6 +22,24 @@ export const UsaShippingPage: React.FC<UsaShippingPageProps> = ({ language, setL
         window.scrollTo(0, 0);
     }, []);
 
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(cleanTarget);
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "USA Direct Line",
@@ -54,8 +72,8 @@ export const UsaShippingPage: React.FC<UsaShippingPageProps> = ({ language, setL
             fbaTitle: "Shenzhen Fulfillment Hub: Multi-Supplier Consolidation & Pre-Shipment Quality Control",
             fbaText: "We act as your local office in Shenzhen, ensuring your business runs smoothly without you ever needing to fly to China. We handle the \"heavy lifting\" so you can focus on your sales:",
             fbaItems: [
-                { title: "Order Consolidation", desc: "We collect goods from multiple suppliers (1688, Alibaba, Taobao) at our Shenzhen warehouse and ship them as one single cargo to significantly reduce your shipping costs." },
-                { title: "Strict Quality Inspection", desc: "Don't find out your products are defective when they are already in the US. We provide photos, videos, and detailed checks before your cargo leaves China." },
+                { title: "Order Consolidation", desc: <>We collect goods from multiple suppliers ({renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}, {renderLink('taobao', 'Taobao')}) at our Shenzhen warehouse and ship them as one single cargo to significantly reduce your shipping costs.</> },
+                { title: "Strict Quality Inspection", desc: <>Don't find out your products are defective when they are already in the US. We provide {renderLink('inspection', 'photos, videos, and detailed QC checks')} before your cargo leaves China.</> },
                 { title: "Total Customs Management (DDP)", desc: "We handle the ISF filing, customs bonds, and all import duties. You don't need to worry about complex US Customs and Border Protection (CBP) paperwork." },
                 { title: "Nationwide Door-to-Door Delivery", desc: "Whether it’s a residential address or a commercial warehouse, we provide \"last-mile\" delivery to any US state via trusted partners like UPS, FedEx, or local trucking." }
             ],
@@ -63,7 +81,7 @@ export const UsaShippingPage: React.FC<UsaShippingPageProps> = ({ language, setL
             fearsList: [
                 { q: "What if my supplier sends junk?", a: "Our Shenzhen Warehouse acts as your quality buffer. We provide photos, videos, and technical checks before the cargo leaves China. If it's broken, we return it to the factory immediately." },
                 { q: "What if the cargo is lost or damaged?", a: "We offer Zero-Risk Insurance. Unlike others who hide this in the fine print, we offer \"All-Risk\" coverage for a small fee. If your goods are lost during transit, you receive a 100% refund of the declared value." },
-                { q: "Am I too small for you?", a: <>We work with growing businesses. Our minimums are realistic: starting from <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 kg</span> for Air and 51 kg for Sea Freight. Whether you are a startup or an established brand, you get the same level of expertise.</> },
+                { q: "Am I too small for you?", a: <>We work with growing businesses. Our minimums are realistic: starting from <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 kg</span> for Air and 51 kg for Sea Freight. Whether you are a private shopper ordering from {renderLink('poizon', 'Poizon')} or {renderLink('pinduoduo', 'Pinduoduo')}, a startup, or an established brand, you get the same level of expertise.</> },
                 { q: "What about holidays and delays?", a: "Logistics isn't always perfect. We provide a Realistic Shipping Calendar, accounting for Chinese New Year, Golden Week, and US port congestion (like LAX or Long Beach) to ensure you never run out of stock." }
             ],
             whyTitle: "Why Importers Choose HappyBox for US Freight",
@@ -86,7 +104,7 @@ export const UsaShippingPage: React.FC<UsaShippingPageProps> = ({ language, setL
                 {
                     icon: Layers,
                     title: "Secure Warehousing",
-                    desc: "Free storage and professional repacking to protect your goods during the long journey."
+                    desc: <>{renderLink('warehousing', 'Free storage in Shenzhen')} and professional repacking to protect your goods during the long journey.</>
                 }
             ],
             stepsTitle: "Step-by-Step Delivery: 4 Simple Steps from Guangdong Warehouse to US Handover",
@@ -130,8 +148,8 @@ export const UsaShippingPage: React.FC<UsaShippingPageProps> = ({ language, setL
             fbaTitle: "Складской хаб в Шэньчжэне: консолидация заказов с фабрик и контроль качества перед экспортом",
             fbaText: "Мы работаем как ваш локальный офис в Шэньчжэне. Пока вы фокусируетесь на продажах, мы берем на себя всю «грязную работу»:",
             fbaItems: [
-                { title: "Консолидация заказов", desc: "Соберем товары от разных поставщиков (1688, Alibaba, Taobao) на нашем складе и отправим единым грузом, чтобы максимально снизить стоимость доставки." },
-                { title: "Строгий контроль качества", desc: "Не ждите, пока брак приедет в США. Мы делаем фото, видео и детальную проверку товара еще в Китае." },
+                { title: "Консолидация заказов", desc: <>Соберем товары от разных поставщиков ({renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}, {renderLink('taobao', 'Taobao')}) на нашем складе и отправим единым грузом, чтобы максимально снизить стоимость доставки.</> },
+                { title: "Строгий контроль качества", desc: <>Не ждите, пока брак приедет в США. Мы проводим {renderLink('inspection', 'проверку качества с фото и видео')} еще в Китае.</> },
                 { title: "Полное управление таможней (DDP)", desc: "Мы берем на себя подачу формы ISF, оформление таможенных бондов и оплату пошлин. Вам не нужно возиться со сложной документацией CBP." },
                 { title: "Доставка «до двери» по всей стране", desc: "Привезем груз на любой адрес — будь то частный дом или коммерческий склад — через проверенных партнеров (UPS, FedEx или локальные траковые компании)." }
             ],
@@ -139,7 +157,7 @@ export const UsaShippingPage: React.FC<UsaShippingPageProps> = ({ language, setL
             fearsList: [
                 { q: "Что если поставщик пришлет мусор?", a: "Наш склад в Шэньчжэне — это ваш фильтр качества. Мы проверяем всё до отправки. Если нашли брак — сразу возвращаем товар на завод." },
                 { q: "Что если груз потеряют или повредят?", a: "Мы предлагаем страховку «от всех рисков» (All-Risk). В случае утери или повреждения вы получаете 100% возврат заявленной стоимости. Никакого мелкого шрифта." },
-                { q: "У меня небольшой заказ, вы со мной работаете?", a: <>Да. Наши лимиты: от <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 кг</span> для авиа и от 51 кг для моря. Мы даем одинаковый уровень экспертизы и стартапам, и крупным брендам.</> },
+                { q: "У меня небольшой заказ, вы со мной работаете?", a: <>Да. Наши лимиты: от <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 кг</span> для авиа и от 51 кг для моря. Мы даем одинаковый уровень экспертизы частным покупателям с {renderLink('poizon', 'Poizon')} или {renderLink('pinduoduo', 'Pinduoduo')}, стартапам и крупным брендам.</> },
                 { q: "Как быть с праздниками и задержками?", a: "Мы предоставляем реалистичный календарь отгрузок с учетом китайского Нового года и заторов в портах (LAX или Long Beach), чтобы ваш бизнес работал без пауз." }
             ],
             whyTitle: "Преимущества логистики с HappyBox",
@@ -161,8 +179,8 @@ export const UsaShippingPage: React.FC<UsaShippingPageProps> = ({ language, setL
                 },
                 {
                     icon: Layers,
-                    title: "Безопасное хранение",
-                    desc: "Бесплатный склад и профессиональная переупаковка для защиты груза в пути."
+                    title: "Бесплатное хранение",
+                    desc: <>{renderLink('warehousing', 'Бесплатный склад в Шэньчжэне')} и профессиональная переупаковка для защиты груза в пути.</>
                 }
             ],
             stepsTitle: "Пошаговый процесс доставки: 4 простых шага от склада в Гуандуне до вручения в США",

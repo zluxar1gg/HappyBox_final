@@ -11,7 +11,27 @@ interface CaShippingPageProps {
 }
 
 export const CaShippingPage: React.FC<CaShippingPageProps> = ({ language, setLanguage, onBack, onNavigate }) => {
-    
+
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "Canada Direct Line",
@@ -19,7 +39,7 @@ export const CaShippingPage: React.FC<CaShippingPageProps> = ({ language, setLan
             titleHighlight: "Door-to-Door DDP Air & Ocean Freight from 0.1 kg",
             subtitle: "Stop worrying about CBSA customs, GST/HST, and supplier mistakes. We provide a secure bridge between your Chinese manufacturers and your Canadian destination with 100% transparent pricing. No minimum weight requirement — we ship from 0.1 kg.",
             introTitle: "CBSA Customs Clearance & Tax Management (GST/HST): Doorstep Delivery Across Ontario, BC & Quebec",
-            introText: "Whether you are shipping to Ontario, British Columbia, Quebec, Alberta, or any other province, HappyBox provides a streamlined logistics experience. We cover the entire country, from the Port of Vancouver to the Atlantic coast.",
+            introText: <>Whether you are shipping commercial freight or personal orders from {renderLink('poizon', 'Poizon')} and {renderLink('pinduoduo', 'Pinduoduo')} to Ontario, British Columbia, Quebec, Alberta, or any other province, HappyBox provides a streamlined logistics experience. We cover the entire country, from the Port of Vancouver to the Atlantic coast.</>,
             methodsTitle: "China to Canada Shipping Rates & Transit Times: Express Air (6–10 Days) & Ocean via Vancouver (20–35 Days)",
             methods: [
                 {
@@ -45,12 +65,12 @@ export const CaShippingPage: React.FC<CaShippingPageProps> = ({ language, setLan
                 {
                     icon: Box,
                     title: "Order Consolidation",
-                    desc: "We collect goods from multiple suppliers (1688, Alibaba, Taobao) at our Shenzhen warehouse and ship them as one cargo to significantly reduce your shipping costs."
+                    desc: <>We collect goods from multiple suppliers ({renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}, {renderLink('taobao', 'Taobao')}) at our {renderLink('warehousing', 'free Shenzhen warehouse')} and ship them as one cargo to significantly reduce your shipping costs.</>
                 },
                 {
                     icon: ShieldCheck,
                     title: "Strict Quality Inspection",
-                    desc: "We provide photos, videos, and detailed checks before your cargo leaves China. If it's defective, we return it to the factory immediately—saving you the nightmare of international returns."
+                    desc: <>We provide {renderLink('inspection', 'photos, videos, and detailed quality checks')} before your cargo leaves China. If it's defective, we return it to the factory immediately—saving you the nightmare of international returns.</>
                 },
                 {
                     icon: FileCheck,
@@ -134,7 +154,7 @@ export const CaShippingPage: React.FC<CaShippingPageProps> = ({ language, setLan
                                           "items": [
                                                     {
                                                               "label": "Customs Duty",
-                                                              "text": "Varies by HS Code (typically 0%–20%)."
+                                                              "text": <>Varies by HS Code (typically 0%–20%) — compare with our {renderLink('usa', 'China to USA DDP shipping')} rates if you distribute across North America.</>
                                                     },
                                                     {
                                                               "label": "GST (Goods and Services Tax)",
@@ -256,7 +276,7 @@ export const CaShippingPage: React.FC<CaShippingPageProps> = ({ language, setLan
             titleHighlight: "Авиа и морской фрахт DDP с растаможкой CBSA от 0.1 кг",
             subtitle: "Забудьте о сложностях с таможней CBSA, налогами GST/HST и ошибках поставщиков. Мы обеспечиваем надежный мост между китайскими фабриками и Канадой со 100% прозрачным ценообразованием. Нет минимального веса — доставляем от 0.1 кг.",
             introTitle: "Таможенное оформление CBSA и налоги GST/HST: доставка от порта Ванкувера до Торонто и Монреаля",
-            introText: "Онтарио, Британская Колумбия, Квебек, Альберта или любая другая провинция — HappyBox обеспечивает четкую доставку. Мы покрываем всю страну, от порта Ванкувера до Атлантического побережья.",
+            introText: <>Онтарио, Британская Колумбия, Квебек, Альберта или любая другая провинция — доставляем как коммерческие грузы, так и частные заказы с {renderLink('poizon', 'Poizon')} и {renderLink('pinduoduo', 'Pinduoduo')}. HappyBox обеспечивает четкую логистику от порта Ванкувера до Атлантического побережья.</>,
             methodsTitle: "Тарифы и сроки доставки в Канаду: экспресс-авиа (6–10 дней) и морские контейнеры через Ванкувер (20–35 дней)",
             methods: [
                 {
@@ -282,12 +302,12 @@ export const CaShippingPage: React.FC<CaShippingPageProps> = ({ language, setLan
                 {
                     icon: Box,
                     title: "Консолидация заказов",
-                    desc: "Мы собираем товары от разных поставщиков (1688, Alibaba) на нашем складе и отправляем единым грузом, значительно снижая ваши расходы на доставку."
+                    desc: <>Мы собираем товары от разных поставщиков ({renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}, {renderLink('taobao', 'Taobao')}) на нашем {renderLink('warehousing', 'бесплатном складе в Шэньчжэне')} и отправляем единым грузом, значительно снижая ваши расходы на доставку.</>
                 },
                 {
                     icon: ShieldCheck,
                     title: "Строгий контроль качества",
-                    desc: "Мы проводим фото и видео проверку до отправки груза из Китая. При обнаружении брака сразу возвращаем на фабрику."
+                    desc: <>Мы проводим {renderLink('inspection', 'фото и видео проверку качества')} до отправки груза из Китая. При обнаружении брака сразу возвращаем на фабрику.</>
                 },
                 {
                     icon: FileCheck,
@@ -371,7 +391,7 @@ export const CaShippingPage: React.FC<CaShippingPageProps> = ({ language, setLan
                                           "items": [
                                                     {
                                                               "label": "Таможенная пошлина (Customs Duty)",
-                                                              "text": "Зависит от кода ТН ВЭД (HS Code), обычно 0%–20%."
+                                                              "text": <>Зависит от кода ТН ВЭД (HS Code), обычно 0%–20%. Для сравнения условий в Северной Америке посмотрите тарифы на {renderLink('usa', 'доставку в США')}.</>
                                                     },
                                                     {
                                                               "label": "GST (Налог на товары и услуги)",

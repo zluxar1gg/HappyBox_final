@@ -8,8 +8,30 @@ import { ShieldCheck, Box, Percent, Send, CheckCircle2, Search, Video, BadgeChec
 import { XianyuAdvancedGuide } from './XianyuAdvancedGuide';
 
 import { Breadcrumbs } from './Breadcrumbs';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 
 export const XianyuPage = ({ language, setLanguage, onBack, onNavigate }: { language: 'en' | 'ru', setLanguage: (lang: 'en' | 'ru') => void, onBack: () => void, onNavigate: (page: string) => void }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "GOOFISH / XIANYU (IDLE FISH) AGENT",
@@ -24,7 +46,7 @@ export const XianyuPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                 { icon: Search, title: "Find Your Item", desc: "Browse the Goofish (Xianyu) app for unique finds. Copy and share the product link." },
                 { icon: BadgeCheck, title: "We Verify and Negotiate", desc: "Send us the link. We check the seller's Sesame Credit rating and negotiate the price — typically 10–20% below the listed price." },
                 { icon: Video, title: "Video QC Inspection", desc: "For higher-value items, we request a live video from the seller showing the item's current condition before purchasing. If it doesn't match the listing, we don't buy." },
-                { icon: ShieldCheck, title: "Warehouse QC", desc: "When the item arrives at our Shenzhen and Guangzhou warehouses, we conduct a detailed physical inspection and send you a full photo report — including close-ups of any wear, damage, or condition details." },
+                { icon: ShieldCheck, title: "Warehouse QC", desc: <>When the item arrives at our {renderLink('warehousing', 'Shenzhen and Guangzhou warehouses')}, we conduct a {renderLink('inspection', 'detailed physical inspection and send you a full photo report')} — including close-ups of any wear, damage, or condition details.</> },
                 { icon: Send, title: "International Shipping", desc: "We ship to your destination on DDP terms — all duties and taxes included in your quote." }
             ],
             expertTitle: "Frequently Asked Questions: Seller Reliability, Hidden Defects, and In-China Disputes",
@@ -59,7 +81,7 @@ export const XianyuPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                 { icon: Search, title: "Найти товар", desc: "Ищите в приложении Xianyu (Рыбка) уникальные находки. Скопируйте ссылку на товар." },
                 { icon: BadgeCheck, title: "Мы проверяем и торгуемся", desc: "Пришлите нам ссылку. Мы проверяем рейтинг Sesame Credit продавца и договариваемся о цене — обычно на 10-20% ниже заявленной." },
                 { icon: Video, title: "Видеопроверка", desc: "Для дорогих товаров мы просим у продавца видео в реальном времени, показывающее текущее состояние товара перед покупкой. Если оно не соответствует объявлению, мы не покупаем." },
-                { icon: ShieldCheck, title: "QC на складе", desc: "Когда товар прибывает на наш склад в Шэньчжэне и Гуанчжоу, мы проводим тщательный физический осмотр и отправляем вам полный фотоотчет — включая крупные планы любых следов износа, повреждений или деталей состояния." },
+                { icon: ShieldCheck, title: "QC на складе", desc: <>Когда товар прибывает на наш {renderLink('warehousing', 'склад в Шэньчжэне и Гуанчжоу')}, мы проводим {renderLink('inspection', 'тщательный физический осмотр и отправляем вам полный фотоотчет')} — включая крупные планы любых следов износа, повреждений или деталей состояния.</> },
                 { icon: Send, title: "Международная доставка", desc: "Мы отправляем до вашей двери на условиях DDP — все пошлины и налоги включены в стоимость." }
             ],
             expertTitle: "Ответы на частые вопросы: недобросовестные продавцы, скрытые дефекты и споры",
@@ -191,6 +213,12 @@ export const XianyuPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                             <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">{t.feeText}</p>
                         </div>
                     </div>
+
+                    <MarketplaceDestinations
+                        language={language}
+                        platformName={language === 'ru' ? 'Xianyu' : 'Goofish (Xianyu)'}
+                        onNavigate={onNavigate}
+                    />
 
                     <div className="text-center pb-8">
                         <button

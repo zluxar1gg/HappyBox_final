@@ -16,6 +16,24 @@ export const AustraliaShippingPage: React.FC<AustraliaShippingPageProps> = ({
     onBack,
     onNavigate
 }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(cleanTarget);
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const fullContent: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "Australia-Direct Line",
@@ -23,7 +41,7 @@ export const AustraliaShippingPage: React.FC<AustraliaShippingPageProps> = ({
             titleHighlight: "Australia",
             subtitle: "Hassle-Free DDP Solutions. Stop worrying about strict Australian customs, quarantine delays, and hidden port fees.",
             introTitle: "Customs-Cleared Delivery to Sydney, Melbourne, Brisbane, Perth & Adelaide",
-            introText: "Whether you are an individual buying furniture from Foshan, a private shopper ordering from Taobao/Poizon, or a business stocking inventory for the Australian market, we've got you covered. We deliver door-to-door to all major metro areas, including Sydney, Melbourne, Brisbane, Perth, and Adelaide.",
+            introText: <>Whether you are an individual buying furniture from Foshan, a private shopper ordering from {renderLink('poizon', 'Poizon')} or {renderLink('pinduoduo', 'Pinduoduo')}, or a business sourcing wholesale on {renderLink('alibaba', 'Alibaba')} for the Australian market, we've got you covered. We deliver door-to-door to all major metro areas, including Sydney, Melbourne, Brisbane, Perth, and Adelaide.</>,
             methodsTitle: "Rates & Transit Times: Air from $9/kg (5–9d) & Ocean from $1.3/kg",
             methods: [
                 {
@@ -56,12 +74,12 @@ export const AustraliaShippingPage: React.FC<AustraliaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Free Warehouse Consolidation",
-                    desc: "Shop from Taobao, 1688, or multiple factories. We collect your packages at our Shenzhen hub and combine them into one shipment to slash your shipping costs."
+                    desc: <>Shop from {renderLink('taobao', 'Taobao')}, {renderLink('1688', '1688')}, or multiple factories. We collect your packages at our {renderLink('warehousing', 'free Shenzhen warehouse')} and combine them into one shipment to slash your shipping costs.</>
                 },
                 {
                     icon: Check,
                     title: "Strict Quality Buffer",
-                    desc: "We inspect your goods, take photos, and verify quantities before they leave China. Avoid the nightmare of shipping defective items across the Southern Hemisphere."
+                    desc: <>We {renderLink('inspection', 'inspect your goods')}, take photos, and verify quantities before they leave China. Avoid the nightmare of shipping defective items across the Southern Hemisphere.</>
                 },
                 {
                     icon: HelpCircle,
@@ -193,7 +211,7 @@ export const AustraliaShippingPage: React.FC<AustraliaShippingPageProps> = ({
             titleHighlight: "Австралию",
             subtitle: "Логистика без хлопот (DDP). Мы берем на себя австралийскую таможню, карантин и портовые сборы.",
             introTitle: "Доставка до двери в Сидней, Мельбурн, Брисбен, Перт и Аделаиду",
-            introText: "Покупаете мебель из Фошаня для своего дома? Заказываете товары с Taobao/Poizon или везете оптовую партию для бизнеса в Австралии? Мы доставим груз до двери в Сиднее, Мельбурне, Брисбене, Перте или Аделаиде.",
+            introText: <>Покупаете мебель из Фошаня для своего дома, заказываете товары с {renderLink('poizon', 'Poizon')} и {renderLink('pinduoduo', 'Pinduoduo')} или везете оптовую партию с {renderLink('alibaba', 'Alibaba')} для бизнеса в Австралии? Мы доставим груз до двери в Сиднее, Мельбурне, Брисбене, Перте или Аделаиде.</>,
             methodsTitle: "Тарифы и сроки: авиа от $9/кг (5–9 дн.) и море от $1.3/кг (20–30 дн.)",
             methods: [
                 {
@@ -226,12 +244,12 @@ export const AustraliaShippingPage: React.FC<AustraliaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Бесплатная консолидация на складе",
-                    desc: "Покупайте у разных продавцов (Taobao, 1688). Мы соберем покупки на складе в Шэньчжэне и объединим в одну партию для экономии."
+                    desc: <>Покупайте у разных продавцов ({renderLink('taobao', 'Taobao')}, {renderLink('1688', '1688')}). Мы соберем покупки на нашем {renderLink('warehousing', 'бесплатном складе в Шэньчжэне')} и объединим в одну партию для экономии.</>
                 },
                 {
                     icon: Check,
                     title: "Строгий контроль качества (QC)",
-                    desc: "Проверяем товар и делаем фото перед отправкой. Вы не отправите брак на другой конец света."
+                    desc: <>{renderLink('inspection', 'Проверяем товар на брак')} и делаем фото перед отправкой. Вы не отправите брак на другой конец света.</>
                 },
                 {
                     icon: HelpCircle,

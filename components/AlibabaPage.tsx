@@ -7,8 +7,30 @@ import { FloatingContact } from './FloatingContact';
 import { ArrowRight, Search, ShieldCheck, Box, Percent, Send, CheckCircle2, TrendingDown } from 'lucide-react';
 import { AlibabaAdvancedGuide } from './AlibabaAdvancedGuide';
 import { Breadcrumbs } from './Breadcrumbs';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 
 export const AlibabaPage = ({ language, setLanguage, onBack, onNavigate }: { language: 'en' | 'ru', setLanguage: (lang: 'en' | 'ru') => void, onBack: () => void, onNavigate: (page: string) => void }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "0% Fee Alibaba Sourcing",
@@ -22,8 +44,8 @@ export const AlibabaPage = ({ language, setLanguage, onBack, onNavigate }: { lan
             processTitle: "4 Steps: From Alibaba Supplier to DDP Delivery",
             process: [
                 { icon: Search, title: "Find Your Supplier", desc: "Select a supplier on Alibaba and negotiate product prices — or ask us to handle negotiations on your behalf." },
-                { icon: Box, title: "Ship to Our Warehouse", desc: "Ask the supplier to ship goods to our Shenzhen and Guangzhou warehouse addresses. We provide the address and all necessary shipping marks." },
-                { icon: CheckCircle2, title: "Quality Check", desc: "We receive the goods, inspect for defects, verify quantities against your packing list, and send you photos before anything ships internationally." },
+                { icon: Box, title: "Ship to Our Warehouse", desc: <>Ask the supplier to ship goods to our {renderLink('warehousing', 'Shenzhen and Guangzhou warehouse addresses')}. We provide the address and all necessary shipping marks.</> },
+                { icon: CheckCircle2, title: "Quality Check", desc: <>We receive the goods, {renderLink('inspection', 'inspect for defects')}, verify quantities against your packing list, and send you photos before anything ships internationally.</> },
                 { icon: Send, title: "International Shipping", desc: "We ship to your destination via Sea, Air, or Rail on DDP terms — all duties and taxes included in your quote." }
             ],
             fearsTitle: "Alibaba Risk Control: Audits, Trade Assurance & In-China QC",
@@ -65,8 +87,8 @@ export const AlibabaPage = ({ language, setLanguage, onBack, onNavigate }: { lan
             processTitle: "4 этапа работы с Alibaba: от проверки фабрики до доставки DDP",
             process: [
                 { icon: Search, title: "Найдите поставщика", desc: "Выберите поставщика на Alibaba и согласуйте цену — или поручите переговоры нам." },
-                { icon: Box, title: "Доставка на наш склад", desc: "Попросите поставщика отправить товар на наш склад в Шэньчжэне и Гуанчжоу. Мы предоставим адрес и все необходимые маркировки." },
-                { icon: CheckCircle2, title: "Проверка качества", desc: "Мы принимаем груз, проверяем на брак, сверяем количество с вашим упаковочным листом и отправляем вам фото до международной отправки." },
+                { icon: Box, title: "Доставка на наш склад", desc: <>Попросите поставщика отправить товар на наш {renderLink('warehousing', 'склад в Шэньчжэне и Гуанчжоу')}. Мы предоставим адрес и все необходимые маркировки.</> },
+                { icon: CheckCircle2, title: "Проверка качества", desc: <>Мы принимаем груз, {renderLink('inspection', 'проверяем на брак')}, сверяем количество с вашим упаковочным листом и отправляем вам фото до международной отправки.</> },
                 { icon: Send, title: "Международная доставка", desc: "Мы доставляем в вашу страну по морю, воздуху или железной дороге на условиях DDP — все пошлины и налоги уже включены в стоимость." }
             ],
             fearsTitle: "Защита сделок на Alibaba: аудит фабрик и отбраковка в Китае",
@@ -223,6 +245,12 @@ export const AlibabaPage = ({ language, setLanguage, onBack, onNavigate }: { lan
                             <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">{t.feeText}</p>
                         </div>
                     </div>
+
+                    <MarketplaceDestinations
+                        language={language}
+                        platformName="Alibaba"
+                        onNavigate={onNavigate}
+                    />
 
                     <div className="text-center pb-8">
                         <button

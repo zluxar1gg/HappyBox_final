@@ -7,6 +7,7 @@ import { Language } from '../utils/translations';
 import { FloatingContact } from './FloatingContact';
 import { WeidianAdvancedGuide } from './WeidianAdvancedGuide';
 import { Breadcrumbs } from './Breadcrumbs';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 import { Search, CreditCard, ClipboardCheck, Package, Send, ShieldCheck, ArrowRight, Percent } from 'lucide-react';
 
 interface WeidianPageProps {
@@ -20,6 +21,27 @@ export const WeidianPage: React.FC<WeidianPageProps> = ({ language, setLanguage,
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
 
     const content = {
         en: {
@@ -46,7 +68,7 @@ export const WeidianPage: React.FC<WeidianPageProps> = ({ language, setLanguage,
                 {
                     icon: ClipboardCheck,
                     title: "QC & Consolidation",
-                    desc: "We receive the item, inspect quality, and consolidate it with your other purchases. You review detailed QC photos before anything ships internationally.",
+                    desc: <>We receive the item, {renderLink('inspection', 'inspect quality')}, and {renderLink('warehousing', 'consolidate it with your other purchases')}. You review detailed QC photos before anything ships internationally.</>,
                 }
             ],
             fearsTitle: "Weidian Store Verification: Seller Rating Audits, Fair Pricing, and Image Search",
@@ -86,7 +108,7 @@ export const WeidianPage: React.FC<WeidianPageProps> = ({ language, setLanguage,
                 {
                     icon: ClipboardCheck,
                     title: "Проверка (QC) и консолидация",
-                    desc: "Мы получаем товар в Шэньчжэне и Гуанчжоу, проверяем его качество и присылаем вам фото. Мы объединяем заказы от разных продавцов в одну посылку.",
+                    desc: <>Мы получаем товар в Шэньчжэне и Гуанчжоу, {renderLink('inspection', 'проверяем его качество')} и присылаем вам фото. {renderLink('warehousing', 'Объединяем заказы')} от разных продавцов в одну посылку.</>,
                 }
             ],
             fearsTitle: "Проверка магазинов Weidian: аудит продавцов, защита от переплат и поиск по фото",
@@ -216,6 +238,12 @@ export const WeidianPage: React.FC<WeidianPageProps> = ({ language, setLanguage,
                             <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">{t.feeText}</p>
                         </div>
                     </div>
+
+                    <MarketplaceDestinations
+                        language={language}
+                        platformName="Weidian"
+                        onNavigate={onNavigate}
+                    />
 
                     <div className="text-center pb-8">
                         <button

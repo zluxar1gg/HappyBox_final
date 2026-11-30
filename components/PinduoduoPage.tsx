@@ -7,6 +7,7 @@ import { Language } from '../utils/translations';
 import { FloatingContact } from './FloatingContact';
 import { PinduoduoAdvancedGuide } from './PinduoduoAdvancedGuide';
 import { Breadcrumbs } from './Breadcrumbs';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 import { Search, CreditCard, ClipboardCheck, Package, Send, ShieldCheck, Percent, Layers } from 'lucide-react';
 
 interface PinduoduoPageProps {
@@ -20,6 +21,27 @@ export const PinduoduoPage: React.FC<PinduoduoPageProps> = ({ language, setLangu
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
 
     const content = {
         en: {
@@ -62,7 +84,7 @@ export const PinduoduoPage: React.FC<PinduoduoPageProps> = ({ language, setLangu
                 { q: "What If a Flash Deal Timer Expires Soon?", a: "Pinduoduo deals are often time-sensitive. If you see a great price, send it to us quickly so we can lock it in before the group-buy window closes." }
             ],
             qcTitle: "Warehouse Quality Check: Photo Inspection and Defect Screening Before Shipping",
-            qcText: "Because factory prices on Pinduoduo are rock-bottom, our Shenzhen and Guangzhou warehouses conduct thorough quality checks. We photograph your items, verify specifications, and return defective goods before international departure.",
+            qcText: <>Because factory prices on Pinduoduo are rock-bottom, our {renderLink('warehousing', 'Shenzhen and Guangzhou warehouses')} conduct {renderLink('inspection', 'thorough quality checks')}. We photograph your items, verify specifications, and return defective goods before international departure.</>,
             feeTitle: "Service Terms: 0% Commission on Standard Pinduoduo Orders",
             feeText: "We charge absolutely no service fee for standard Pinduoduo orders. You get the real factory group-buy price plus international shipping.",
             cta: "Start Sourcing",
@@ -107,7 +129,7 @@ export const PinduoduoPage: React.FC<PinduoduoPageProps> = ({ language, setLangu
                 { q: "Как успеть выкупить товар по таймеру акции?", a: "Скидки на Pinduoduo ограничены по времени. Если вы увидели отличную цену, отправляйте ссылку как можно скорее, чтобы мы успели ее зафиксировать." }
             ],
             qcTitle: "Контроль качества на складе: фотоотчет и проверка товара на дефекты перед отправкой",
-            qcText: "Цены на Pinduoduo минимальны, поэтому наш склад в Шэньчжэне и Гуанчжоу проводит строгий входящий контроль. Мы делаем детальные фото товаров, проверяем комплектность и отбраковываем некачественные вещи до международной отправки.",
+            qcText: <>Цены на Pinduoduo минимальны, поэтому наш {renderLink('warehousing', 'склад в Шэньчжэне и Гуанчжоу')} проводит {renderLink('inspection', 'строгий входящий контроль')}. Мы делаем детальные фото товаров, проверяем комплектность и отбраковываем некачественные вещи до международной отправки.</>,
             feeTitle: "Условия выкупа: 0% комиссии за стандартные заказы на Pinduoduo",
             feeText: "Мы не взимаем сервисную комиссию за стандартные заказы Pinduoduo. Вы получаете ту самую цену групповой покупки с фабрики.",
             cta: "Начать поиск товара",
@@ -230,6 +252,12 @@ export const PinduoduoPage: React.FC<PinduoduoPageProps> = ({ language, setLangu
                             <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">{t.feeText}</p>
                         </div>
                     </div>
+
+                    <MarketplaceDestinations
+                        language={language}
+                        platformName="Pinduoduo"
+                        onNavigate={onNavigate}
+                    />
 
                     <div className="text-center pb-8">
                         <button

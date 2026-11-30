@@ -41,7 +41,7 @@ export interface DestinationContent {
     titleHighlight: string;
     subtitle: React.ReactNode;
     introTitle: string;
-    introText: string;
+    introText: React.ReactNode;
     methodsTitle: string;
     methods: {
         icon: any;

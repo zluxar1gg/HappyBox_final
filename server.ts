@@ -11,7 +11,7 @@ async function startServer() {
   
   const portArgIndex = process.argv.indexOf("--port");
   const portArg = portArgIndex !== -1 ? parseInt(process.argv[portArgIndex + 1], 10) : undefined;
-  const PORT = portArg || (process.env.PORT ? parseInt(process.env.PORT, 10) : 3000);
+  const PORT = portArg || (process.env.NODE_ENV === "production" && process.env.PORT ? parseInt(process.env.PORT, 10) : 3000);
 
   const hostArgIndex = process.argv.indexOf("--host");
   const hostArg = hostArgIndex !== -1 ? process.argv[hostArgIndex + 1] : undefined;
@@ -52,22 +52,34 @@ async function startServer() {
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
-    const { createServer: createViteServer } = await import("vite");
-    const vite = await createViteServer({
-      server: { 
-        middlewareMode: true,
-        hmr: false,
-        ws: false,
-      },
-      appType: "spa",
+    const vitePromise = import("vite").then(({ createServer: createViteServer }) =>
+      createViteServer({
+        server: {
+          middlewareMode: true,
+          allowedHosts: true,
+          hmr: false,
+          ws: false,
+        },
+        appType: "spa",
+      })
+    );
+
+    app.use(async (req, res, next) => {
+      try {
+        const vite = await vitePromise;
+        vite.middlewares(req, res, next);
+      } catch (e) {
+        next(e);
+      }
     });
-    app.use(vite.middlewares);
 
     // Fallback to transform index.html for client-side routing
     app.use(async (req, res, next) => {
       if (req.method !== 'GET') return next();
       const url = req.originalUrl;
+      let vite: Awaited<typeof vitePromise> | undefined;
       try {
+        vite = await vitePromise;
         let template = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
         template = await vite.transformIndexHtml(url, template);
         res.status(200).set({ 'Content-Type': 'text/html' }).end(template);

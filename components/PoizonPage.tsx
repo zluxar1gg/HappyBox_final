@@ -7,8 +7,30 @@ import { ShieldCheck, Box, Percent, Send, CheckCircle2, Search, Smartphone } fro
 import { PoizonAdvancedGuide } from './PoizonAdvancedGuide';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FloatingContact } from './FloatingContact';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 
 export const PoizonPage = ({ language, setLanguage, onBack, onNavigate }: { language: 'en' | 'ru', setLanguage: (lang: 'en' | 'ru') => void, onBack: () => void, onNavigate: (page: string) => void }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "POIZON (DEWU) AGENT",
@@ -24,7 +46,7 @@ export const PoizonPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                 { icon: Search, title: "Find Your Items", desc: "Search using English keywords. Note: Prices vary by size." },
                 { icon: Send, title: "Submit Order", desc: "Share the link with us. We verify price and delivery speed." },
                 { icon: ShieldCheck, title: "We Buy & Inspect", desc: "We purchase. Poizon performs Legit Check. If it passes, it comes to us." },
-                { icon: Box, title: "Consolidate & Ship", desc: "We repack, store for free if needed, and ship to your door." }
+                { icon: Box, title: "Consolidate & Ship", desc: <>We repack, {renderLink('warehousing', 'store for free if needed')}, and ship to your door.</> }
             ],
             expertTitle: "Poizon Buying Tips: Stock-Market Sizing Prices, Item Conditions, and Savings",
             expertList: [
@@ -40,7 +62,7 @@ export const PoizonPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                 { title: "100% Authenticity Guarantee", desc: "Every item passes Poizon’s lab verification. If it's fake, they refund us immediately. You get the Certificate and Blue Tag." },
                 { title: "Double Box Protection", desc: "We ship all sneakers in reinforced double boxes to ensure the original brand box arrives in pristine condition." },
                 { title: "Fair Pricing", desc: "We don't hide fees in the exchange rate. You pay the real price." },
-                { title: "Free Quality Check (QC)", desc: "We send you photos of the item, the certificate, and the tag before international shipping." }
+                { title: "Free Quality Check (QC)", desc: <>We {renderLink('inspection', 'send you photos of the item')}, the certificate, and the tag before international shipping.</> }
             ],
             feeTitle: "Transparent Fees: 0% Service Commission and Fair Exchange Rates",
             feeText: "Commission: 0% Service Fee. You pay exactly the price of the item plus shipping.",
@@ -79,7 +101,7 @@ export const PoizonPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                 { icon: Search, title: "Найти товары", desc: "Ищите по английским ключевым словам. Важно: цены зависят от размера." },
                 { icon: Send, title: "Оформить заказ", desc: "Пришлите нам ссылку. Мы проверим цену и скорость доставки." },
                 { icon: ShieldCheck, title: "Мы выкупаем и проверяем", desc: "Мы оплачиваем. Poizon проводит Legit Check. Если всё ок, товар едет к нам." },
-                { icon: Box, title: "Консолидация и доставка", desc: "Мы переупакуем, бесплатно сохраним (если нужно) и доставим до вашей двери." }
+                { icon: Box, title: "Консолидация и доставка", desc: <>Мы переупакуем, {renderLink('warehousing', 'бесплатно сохраним на складе')} (если нужно) и доставим до вашей двери.</> }
             ],
             expertTitle: "Лайфхаки Poizon: размеры, статусы 95 New и цвета кнопок",
             expertList: [
@@ -95,7 +117,7 @@ export const PoizonPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                 { title: "100% гарантия оригинала", desc: "Каждый товар проходит проверку лаборатории Poizon. В случае подделки они сразу делают возврат. Вы получаете сертификат и пломбу." },
                 { title: "Защита двойной коробкой", desc: "Мы отправляем все кроссовки в усиленной двойной коробке (double-box), чтобы оригинальная пришла в идеальном состоянии." },
                 { title: "Честные цены", desc: "Мы не прячем комиссию в курсе валют. Вы платите реальную цену." },
-                { title: "Бесплатный QC", desc: "Мы пришлем вам фото товара, сертификата и пломбы до международной отправки." }
+                { title: "Бесплатный QC", desc: <>Мы {renderLink('inspection', 'пришлем вам фото товара')}, сертификата и пломбы до международной отправки.</> }
             ],
             feeTitle: "Прозрачные тарифы: 0% комиссии сервиса и честный курс валют",
             feeText: "Комиссия: 0%. Вы платите ровно стоимость товара и доставку.",
@@ -242,6 +264,12 @@ export const PoizonPage = ({ language, setLanguage, onBack, onNavigate }: { lang
                             <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">{t.feeText}</p>
                         </div>
                     </div>
+
+                    <MarketplaceDestinations
+                        language={language}
+                        platformName="Poizon"
+                        onNavigate={onNavigate}
+                    />
 
                     <div className="text-center pb-8">
                         <button

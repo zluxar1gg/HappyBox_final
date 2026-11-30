@@ -7,6 +7,7 @@ import { SeoBlock } from './SeoBlock';
 import { Language, translations } from '../utils/translations';
 import { FloatingContact } from './FloatingContact';
 import { Breadcrumbs } from './Breadcrumbs';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 import { 
     CheckCircle2, 
     Search, 
@@ -399,6 +400,82 @@ export const ServicePage: React.FC<ServicePageProps> = ({ language, setLanguage,
                             </div>
                         </div>
                     )}
+
+                    {serviceId === 'tmall' && (
+                        <MarketplaceDestinations
+                            language={language}
+                            platformName="Tmall"
+                            onNavigate={onNavigate}
+                        />
+                    )}
+
+                    {(serviceId === 'inspection' || serviceId === 'warehousing') && (() => {
+                        const prefix = language === 'ru' ? '/ru' : '';
+                        const target = serviceId === 'inspection' ? 'warehousing' : 'inspection';
+                        const href = `${prefix}/${target}`;
+                        const isToWarehouse = serviceId === 'inspection';
+                        const PromoIcon = isToWarehouse ? Package : ClipboardCheck;
+
+                        const badge = isToWarehouse
+                            ? (language === 'ru' ? 'Следующий шаг после проверки' : 'Next Step After QC')
+                            : (language === 'ru' ? 'Выездной контроль на фабрике' : 'On-Site Factory QC');
+
+                        const title = isToWarehouse
+                            ? (language === 'ru'
+                                ? 'Нужен склад и бесплатная консолидация в Китае?'
+                                : 'Need Free Storage & Multi-Supplier Consolidation?')
+                            : (language === 'ru'
+                                ? 'Оптовая партия у нового поставщика? Проверьте её на фабрике'
+                                : 'Bulk Order From a New Factory? Verify Before It Ships');
+
+                        const desc = isToWarehouse
+                            ? (language === 'ru'
+                                ? 'После проверки партии мы примем груз в Шэньчжэне или Гуанчжоу, бесплатно сохраним до 30 дней, уберём лишнюю упаковку и объединим с заказами других фабрик.'
+                                : 'Once your goods pass inspection, receive them at our Shenzhen or Guangzhou warehouses with 30 days free storage, repacking, and consolidation across suppliers.')
+                            : (language === 'ru'
+                                ? 'Входящий фотоотчёт на нашем складе бесплатен, а для крупных партий инспектор выезжает прямо на завод по всему Китаю за 24–48 часов (AQL, DUPRO, контроль погрузки).'
+                                : 'Incoming warehouse photos are free, and for bulk factory runs our inspectors visit plants across China within 24–48 hours for AQL, DUPRO, and loading checks.');
+
+                        const ctaLabel = isToWarehouse
+                            ? (language === 'ru' ? 'Склад и консолидация' : 'Explore China Warehousing')
+                            : (language === 'ru' ? 'Инспекция на фабрике' : 'Explore Factory Inspection');
+
+                        return (
+                            <div className="mb-12 bg-gray-50 border border-gray-200/80 rounded-[32px] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                <div className="flex items-start gap-4 max-w-2xl">
+                                    <div className="w-12 h-12 rounded-2xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0 mt-0.5">
+                                        <PromoIcon size={24} />
+                                    </div>
+                                    <div>
+                                        <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-brand-blue mb-1">
+                                            {badge}
+                                        </span>
+                                        <h3 className="text-lg sm:text-xl font-extrabold text-brand-dark leading-snug mb-1.5">
+                                            {title}
+                                        </h3>
+                                        <p className="text-sm sm:text-base text-gray-600 font-medium leading-relaxed">
+                                            {desc}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <a
+                                    href={href}
+                                    onClick={(e) => {
+                                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                                        if (onNavigate) {
+                                            e.preventDefault();
+                                            onNavigate(target);
+                                        }
+                                    }}
+                                    className="inline-flex items-center justify-center gap-2 bg-white border border-gray-200 hover:border-brand-blue text-brand-dark hover:text-brand-blue font-bold text-sm sm:text-base px-5 py-3.5 rounded-2xl shadow-xs hover:shadow-md transition-all shrink-0 group"
+                                >
+                                    <span>{ctaLabel}</span>
+                                    <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                                </a>
+                            </div>
+                        );
+                    })()}
 
                     <div className="text-center mt-12">
                         <button 

@@ -7,6 +7,7 @@ import { Language } from '../utils/translations';
 import { FloatingContact } from './FloatingContact';
 import { TaobaoAdvancedGuide } from './TaobaoAdvancedGuide';
 import { Breadcrumbs } from './Breadcrumbs';
+import { MarketplaceDestinations } from './MarketplaceDestinations';
 import { Search, ShoppingCart, ClipboardCheck, Package, Send, ShieldCheck, CheckCircle2, BadgePercent } from 'lucide-react';
 
 interface TaobaoPageProps {
@@ -20,6 +21,26 @@ export const TaobaoPage: React.FC<TaobaoPageProps> = ({ language, setLanguage, o
     useEffect(() => {
         window.scrollTo(0, 0);
     }, []);
+
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
 
     const content = {
         en: {
@@ -46,12 +67,12 @@ export const TaobaoPage: React.FC<TaobaoPageProps> = ({ language, setLanguage, o
                 {
                     icon: ClipboardCheck,
                     title: "We Buy & Inspect",
-                    desc: "We purchase the items and perform a free quality check. If the item arrives broken or wrong — we return it.",
+                    desc: <>We purchase the items and perform a {renderLink('inspection', 'free quality check')}. If the item arrives broken or wrong — we return it.</>,
                 },
                 {
                     icon: Package,
                     title: "Consolidate & Ship",
-                    desc: "We store for free, combine into one package, and ship worldwide with premium repacking.",
+                    desc: <>We {renderLink('warehousing', 'store for free, combine into one package')}, and ship worldwide with premium repacking.</>,
                 }
             ],
             fearsTitle: "Risk-Free Ordering: No Chinese Bank Needed, Free Quality Check, and Easy Returns",
@@ -98,12 +119,12 @@ export const TaobaoPage: React.FC<TaobaoPageProps> = ({ language, setLanguage, o
                 {
                     icon: ClipboardCheck,
                     title: "Выкуп и проверка",
-                    desc: "Мы выкупаем товары и проводим бесплатную проверку качества. Если товар пришел с браком — мы вернем его.",
+                    desc: <>Мы выкупаем товары и проводим {renderLink('inspection', 'бесплатную проверку качества')}. Если товар пришел с браком — мы вернем его.</>,
                 },
                 {
                     icon: Package,
                     title: "Консолидация и доставка",
-                    desc: "Бесплатное хранение, объединение в одну посылку и международная доставка в надежной упаковке.",
+                    desc: <>{renderLink('warehousing', 'Бесплатное хранение, объединение в одну посылку')} и международная доставка в надежной упаковке.</>,
                 }
             ],
             fearsTitle: "Покупки на Taobao без риска: оплата, QC и возврат брака",
@@ -250,6 +271,12 @@ export const TaobaoPage: React.FC<TaobaoPageProps> = ({ language, setLanguage, o
                             <p className="text-base md:text-lg text-gray-700 font-medium leading-relaxed">{t.feeText}</p>
                         </div>
                     </div>
+
+                    <MarketplaceDestinations
+                        language={language}
+                        platformName="Taobao"
+                        onNavigate={onNavigate}
+                    />
 
                     <div className="text-center pb-8">
                         <button

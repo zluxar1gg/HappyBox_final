@@ -13,6 +13,26 @@ interface UaeShippingPageProps {
 
 export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setLanguage, onBack, onNavigate }) => {
 
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "UAE Direct Line",
@@ -20,7 +40,7 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
             titleHighlight: "Door-to-Door DDP Air & Ocean Freight from 0.1 kg",
             subtitle: <>Stop worrying about Dubai Customs, VAT registration, or supplier errors. We provide a seamless bridge between Chinese factories (or platforms like Poizon/1688) and your doorstep in the Emirates.</>,
             introTitle: "UAE Customs Clearance & DDP Fulfillment: 5% Duty & VAT Settled with Nationwide Door Delivery",
-            introText: "Whether you are an e-commerce entrepreneur in Dubai, a business owner in Abu Dhabi, or a private shopper in Sharjah, HappyBox provides a specialized DDP (Delivered Duty Paid) service. The HappyBox Promise: The price you pay includes all freight, customs clearance, and UAE import duties/VAT. No hidden fees, no surprise invoices from Aramex or DHL upon delivery.",
+            introText: <>Whether you are an e-commerce entrepreneur in Dubai, a business owner sourcing wholesale on {renderLink('alibaba', 'Alibaba')} in Abu Dhabi, or a private shopper in Sharjah, HappyBox provides a specialized DDP (Delivered Duty Paid) service. The HappyBox Promise: The price you pay includes all freight, customs clearance, and UAE import duties/VAT. No hidden fees, no surprise invoices from Aramex or DHL upon delivery.</>,
             methodsTitle: "China to UAE Shipping Rates & Transit Times: Priority Air (5–9 Days) & Ocean to Jebel Ali (25–35 Days)",
             methods: [
                 {
@@ -48,17 +68,17 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
                 {
                     icon: Box,
                     title: "Expertise in Brands (Poizon/Dewu)",
-                    desc: "We are specialists in handling luxury sneakers and apparel. We ensure authentic packaging is preserved and extra protection is added for the journey to the UAE."
+                    desc: <>We are specialists in handling luxury sneakers and apparel sourced from {renderLink('poizon', 'Poizon (Dewu)')} and {renderLink('weidian', 'Weidian')}. We ensure authentic packaging is preserved and extra protection is added for the journey to the UAE.</>
                 },
                 {
                     icon: ShoppingBag,
                     title: "Order Consolidation",
-                    desc: "Buying from multiple 1688 sellers or Taobao? We combine everything into one shipment at our Shenzhen warehouse to minimize your \"first-mile\" costs."
+                    desc: <>Buying from multiple sellers on {renderLink('1688', '1688')}, {renderLink('taobao', 'Taobao')}, or {renderLink('pinduoduo', 'Pinduoduo')}? We combine everything into one shipment at our {renderLink('warehousing', 'free Shenzhen warehouse')} to minimize your "first-mile" costs.</>
                 },
                 {
                     icon: ShieldCheck,
                     title: "Strict Quality Inspection",
-                    desc: "We provide high-resolution photos and videos. Don't find out your goods are wrong when they are already in Dubai."
+                    desc: <>We provide {renderLink('inspection', 'strict quality inspection')} with high-resolution photos and videos before dispatch. Don't find out your goods are wrong when they are already in Dubai.</>
                 },
                 {
                     icon: Truck,
@@ -70,7 +90,7 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
             fearsList: [
                 { q: "What if my supplier sends defective goods?", a: "Our Shenzhen warehouse is your quality buffer. Every shipment is inspected with photos and videos before it leaves China. Defective items go back to the factory immediately." },
                 { q: "What if the cargo is lost or damaged?", a: "We provide All-Risk cargo insurance. If your goods are lost or damaged in transit, you receive a 100% refund of the declared value. No fine print." },
-                { q: "Am I too small for you?", a: <>Our minimums are accessible: from <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 kg</span> for Air and from 1 CBM for Sea. Startups and established importers get the same service level.</> },
+                { q: "Am I too small for you?", a: <>Our minimums are accessible: from <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 kg</span> for Air and from 1 CBM for Sea. Startups and private buyers (see our {renderLink('blog/how-to-ship-from-pinduoduo-to-dubai-uae', 'step-by-step Pinduoduo to Dubai guide')}) get the same service level as large importers.</> },
                 { q: "What about delays?", a: "Chinese New Year, Golden Week, and Jebel Ali congestion are predictable. We plan your shipment calendar around them so you never run out of stock." }
             ],
             stepsTitle: "Step-by-Step UAE Delivery Process: 4 Steps from Guangdong Warehouse to Dubai & Abu Dhabi Handover",
@@ -156,7 +176,7 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
                         id: "uae-sec5",
                         title: "5. US/EU vs. UAE Logistics: Key Differences",
                         items: [
-                            { label: "Speed", text: "Clearance in Dubai is often faster than in Los Angeles or Rotterdam, provided the paperwork is perfect." },
+                            { label: "Speed", text: <>Clearance in Dubai is often faster than on {renderLink('usa', 'US (Los Angeles)')} or {renderLink('eu', 'EU (Rotterdam)')} routes, provided the paperwork is perfect.</> },
                             { label: "Last-Mile", text: "Delivery in the UAE relies heavily on mobile-based location sharing. Our local partners are experts in finding \"no-address\" locations in newer villa communities." }
                         ],
                         listStyle: "bullets"
@@ -196,7 +216,7 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
             titleHighlight: "Экспресс-авиа и морской фрахт DDP от 0.1 кг",
             subtitle: <>Забудьте о сложностях с таможней Дубая, регистрацией НДС и ошибках поставщиков. Мы обеспечиваем надежный мост между китайскими фабриками (или платформами вроде Poizon/1688) и вашей дверью в Эмиратах.</>,
             introTitle: "Таможенное оформление DDP в Дубае: уплата ввозных пошлин (5%), VAT и курьерская доставка по всем Эмиратам",
-            introText: "Работаете ли вы в сфере e-commerce в Дубае, владеете бизнесом в Абу-Даби или заказываете для себя в Шардже — HappyBox предоставляет специализированный DDP сервис. Цена, которую вы платите, уже включает фрахт, растаможку, импортные пошлины ОАЭ и НДС. Никаких скрытых платежей и внезапных счетов от Aramex или DHL при доставке.",
+            introText: <>Работаете ли вы в сфере e-commerce в Дубае, закупаете оптовые партии на {renderLink('alibaba', 'Alibaba')} для бизнеса в Абу-Даби или заказываете для себя в Шардже — HappyBox предоставляет специализированный DDP сервис. Цена, которую вы платите, уже включает фрахт, растаможку, импортные пошлины ОАЭ и НДС. Никаких скрытых платежей и внезапных счетов от Aramex или DHL при доставке.</>,
             methodsTitle: "Тарифы и сроки доставки в ОАЭ: экспресс-авиа (5–9 дней) и морские контейнеры в Джебель-Али (25–35 дней)",
             methods: [
                 {
@@ -224,17 +244,17 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
                 {
                     icon: Box,
                     title: "Экспертиза в брендовых товарах (Poizon/Dewu)",
-                    desc: "Мы специализируемся на доставке люксовых кроссовок и одежды с Poizon. Оригинальные коробки упаковываются в дополнительный защитный слой — упаковка сохранна для ОАЭ."
+                    desc: <>Мы специализируемся на доставке люксовых кроссовок и одежды с {renderLink('poizon', 'Poizon')} и {renderLink('weidian', 'Weidian')}. Оригинальные коробки упаковываются в дополнительный защитный слой — упаковка сохранна для ОАЭ.</>
                 },
                 {
                     icon: ShoppingBag,
                     title: "Консолидация заказов",
-                    desc: "Покупаете у нескольких продавцов на 1688 или Taobao? Мы объединяем всё в одну посылку на нашем складе в Шэньчжэне, чтобы снизить ваши затраты на «первую милю»."
+                    desc: <>Покупаете у нескольких продавцов на {renderLink('1688', '1688')}, {renderLink('taobao', 'Taobao')} или {renderLink('pinduoduo', 'Pinduoduo')}? Мы объединяем всё в одну посылку на нашем {renderLink('warehousing', 'бесплатном складе в Шэньчжэне')}, чтобы снизить ваши затраты на «первую милю».</>
                 },
                 {
                     icon: ShieldCheck,
                     title: "Строгий контроль качества",
-                    desc: "Делаем фото и видео в высоком разрешении до того, как товар покинет Китай. Не нужно узнавать, что товар с браком, уже в Дубае."
+                    desc: <>Проводим {renderLink('inspection', 'детальную проверку качества')} с фото и видео в высоком разрешении до того, как товар покинет Китай. Не нужно узнавать, что товар с браком, уже в Дубае.</>
                 },
                 {
                     icon: MapPin,
@@ -246,7 +266,7 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
             fearsList: [
                 { q: "Что если поставщик пришлет брак?", a: "Наш склад — ваш фильтр качества. Мы проверяем каждую посылку перед отправкой из Китая. Брак возвращается производителю немедленно." },
                 { q: "Что если груз потеряют или повредят?", a: "Мы предоставляем страховку All-Risk. При утере или повреждении в пути вы получаете 100% возврат заявленной стоимости. Без мелкого шрифта." },
-                { q: "Подходит ли сервис для малого бизнеса?", a: <>Да. Наши лимиты: от <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 кг</span> для авиа и от 1 куба для моря. Стартапы получают тот же уровень сервиса, что и крупные импортеры.</> },
+                { q: "Подходит ли сервис для малого бизнеса?", a: <>Да. Наши лимиты: от <span className="bg-brand-yellow px-1.5 py-0.5 rounded text-brand-dark font-bold whitespace-nowrap">0.1 кг</span> для авиа и от 1 куба для моря. Частные покупатели (читайте наш {renderLink('blog/how-to-ship-from-pinduoduo-to-dubai-uae', 'подробный гайд по заказам с Pinduoduo в Дубай')}) и стартапы получают тот же уровень сервиса, что и крупные импортеры.</> },
                 { q: "Как быть с задержками?", a: "Праздники в Китае и загруженность порта Джебель-Али предсказуемы. Мы заранее планируем график, чтобы ваш сток всегда был полон." }
             ],
             stepsTitle: "Пошаговый процесс доставки в ОАЭ: 4 шага от склада в Гуандуне до вручения в Дубае и Абу-Даби",
@@ -332,7 +352,7 @@ export const UaeShippingPage: React.FC<UaeShippingPageProps> = ({ language, setL
                         id: "uae-sec5",
                         title: "5. Ключевые отличия логистики: США/ЕС против ОАЭ",
                         items: [
-                            { label: "Скорость", text: "Оформление в Дубае часто быстрее, чем в Лос-Анджелесе или Роттердаме (если бумажная работа выполнена безупречно)." },
+                            { label: "Скорость", text: <>Оформление в Дубае часто быстрее, чем при {renderLink('usa', 'доставке в США (Лос-Анджелес)')} или {renderLink('eu', 'доставке в Европу (Роттердам)')} (если бумажная работа выполнена безупречно).</> },
                             { label: "Последняя миля", text: "Доставка в ОАЭ сильно зависит от геолокации. Наши локальные партнеры умеют находить «адреса без улиц» в комплексах вилл." }
                         ],
                         listStyle: "bullets"
