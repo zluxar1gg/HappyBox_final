@@ -16,6 +16,27 @@ export const IsraelShippingPage: React.FC<IsraelShippingPageProps> = ({
     onBack,
     onNavigate
 }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const fullContent: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "Israel-Direct Line",
@@ -23,7 +44,7 @@ export const IsraelShippingPage: React.FC<IsraelShippingPageProps> = ({
             titleHighlight: "Israel",
             subtitle: "Safe Air & Budget-Friendly Sea Freight. Overcome Red Sea shipping disruptions, strict Israeli customs audits, and complex Standards Institution (SII) requirements.",
             introTitle: "Door-to-Door Freight to Tel Aviv, Haifa, Jerusalem & Ashdod",
-            introText: "Whether you are scaling an online store on Amazon Israel or local marketplaces, sourcing components for an industrial project, or buying personal goods from Taobao and 1688 — we take care of the entire journey. We deliver directly to your warehouse, office, or residential address across Israel, including Tel Aviv, Jerusalem, Haifa, Ashdod, Rishon LeZion, and Beersheba.",
+            introText: <>Whether you are scaling an online store on Amazon Israel or local marketplaces, sourcing components for an industrial project, or buying personal goods from Taobao and {renderLink('1688', '1688')} — we take care of the entire journey. We deliver directly to your warehouse, office, or residential address across Israel, including Tel Aviv, Jerusalem, Haifa, Ashdod, Rishon LeZion, and Beersheba.</>,
             methodsTitle: "Air & Sea Freight Rates and Transit Times to Israel",
             methods: [
                 {
@@ -61,12 +82,12 @@ export const IsraelShippingPage: React.FC<IsraelShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Complimentary Cargo Consolidation",
-                    desc: "Order from various factories on Alibaba or buy from multiple vendors on 1688. We merge your goods at our Shenzhen facility, pack them tightly to minimize volume, and ship them out as one neat lot."
+                    desc: <>Order from various factories on {renderLink('alibaba', 'Alibaba')} or buy from multiple vendors on 1688. We {renderLink('warehousing', 'merge your goods at our Shenzhen facility')}, pack them tightly to minimize volume, and ship them out as one neat lot.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Risk-Free Shenzhen Inspections",
-                    desc: "Sending defective goods back from Tel Aviv to China is virtually impossible and incredibly expensive. We inspect your cargo at our Shenzhen warehouse and provide high-quality photos/videos before the shipment departs."
+                    desc: <>Sending defective goods back from Tel Aviv to China is virtually impossible and incredibly expensive. We {renderLink('inspection', 'inspect your cargo at our Shenzhen warehouse')} and provide high-quality photos/videos before the shipment departs.</>
                 }
             ],
             fearsTitle: "FAQ: Israeli Import Rules, 17% VAT, DDP Status & Insurance",
@@ -171,7 +192,7 @@ export const IsraelShippingPage: React.FC<IsraelShippingPageProps> = ({
             titleHighlight: "Израиль",
             subtitle: "Надежная авиа и экономичная морская доставка. Забудьте о перебоях на морских маршрутах, строгих таможенных проверках и сложных требованиях Института стандартов (SII).",
             introTitle: "Доставка до двери в Тель-Авив, Иерусалим, Хайфу и Ашдод",
-            introText: "Масштабируете онлайн-магазин на Amazon Israel? Закупаете компоненты для производства или просто заказываете вещи с Taobao и 1688? Мы берем весь процесс на себя. Доставляем прямо на ваш склад, в офис или домой — в Тель-Авив, Иерусалим, Хайфу, Ашдод, Ришон ле-Цион и Беэр-Шеву.",
+            introText: <>Масштабируете онлайн-магазин на Amazon Israel? Закупаете компоненты для производства или просто заказываете вещи с Taobao и {renderLink('1688', '1688')}? Мы берем весь процесс на себя. Доставляем прямо на ваш склад, в офис или домой — в Тель-Авив, Иерусалим, Хайфу, Ашдод, Ришон ле-Цион и Беэр-Шеву.</>,
             methodsTitle: "Тарифы и сроки авиа и морской доставки в Израиль",
             methods: [
                 {
@@ -209,12 +230,12 @@ export const IsraelShippingPage: React.FC<IsraelShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Бесплатная консолидация",
-                    desc: "Заказывайте с разных фабрик Alibaba или 1688. Мы консолидируем груз на складе в Шэньчжэне, плотно упаковываем для снижения объема и отправляем одной партией."
+                    desc: <>Заказывайте с разных фабрик {renderLink('alibaba', 'Alibaba')} или 1688. Мы {renderLink('warehousing', 'консолидируем груз на складе в Шэньчжэне')}, плотно упаковываем для снижения объема и отправляем одной партией.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Гарантированный контроль в Китае",
-                    desc: "Вернуть бракованный товар из Тель-Авива в Китай практически невозможно и очень дорого. Мы проверяем качество товара в Шэньчжэне и предоставляем фото/видео до отправки."
+                    desc: <>Вернуть бракованный товар из Тель-Авива в Китай практически невозможно и очень дорого. Мы {renderLink('inspection', 'проверяем качество товара в Шэньчжэне')} и предоставляем фото/видео до отправки.</>
                 }
             ],
             fearsTitle: "Частые вопросы: налоги в Израиле, статус DDP и страховка",

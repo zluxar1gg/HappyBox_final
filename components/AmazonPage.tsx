@@ -24,6 +24,27 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
         window.scrollTo(0, 0);
     }, []);
 
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "Amazon FBA USA Logistics",
@@ -33,7 +54,7 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
             subtitle: "Scale your US Amazon business without the logistics headache. We provide a specialized \"Factory-to-FBA\" bridge with professional prep and guaranteed customs clearance.",
             
             seamlessTitle: "Customs-Cleared DDP Freight to ONT8, FTW1, CLT2 & JFK8 from 0.1 kg",
-            seamlessText: "Whether your inventory is assigned to ONT8, FTW1, CLT2, or JFK8, HappyBox ensures your goods arrive on time and in full compliance with Amazon's strict inbound policies.",
+            seamlessText: <>Whether your inventory is assigned to ONT8, FTW1, CLT2, or JFK8, HappyBox handles {renderLink('usa', 'DDP shipping from China to the USA')} so your goods arrive on time and in full compliance with Amazon's strict inbound policies.</>,
             ddpTitle: "DDP (Delivered Duty Paid)",
             ddpText: "One price that covers everything - freight, customs bonds, ISF filing, and all US import duties.",
             minWeightTitle: "0.1 kg Minimum",
@@ -44,10 +65,10 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
             ratesSea: { method: "Sea Freight", price: "From $1.2/kg", time: "25-35 days", bestFor: "Bulk inventory & high margins" },
 
             prepTitle: "Shenzhen Prep Services: FNSKU Barcodes, QC Inspection & Poly-Bagging",
-            prepSubtitle: "Don't find out your labels are wrong when the goods reach the US. We fix everything at our Shenzhen warehouse:",
+            prepSubtitle: <>Don't find out your labels are wrong when the goods reach the US. We fix everything at our {renderLink('warehousing', 'Shenzhen prep & consolidation warehouse')}:</>,
             prepItems: [
                 { title: "FNSKU Labeling", desc: "Precise barcode application." },
-                { title: "Strict Quality Inspection", desc: "We catch defects before they leave China." },
+                { title: "Strict Quality Inspection", desc: <>We run {renderLink('inspection', 'pre-shipment quality inspection')} to catch defects before they leave China.</> },
                 { title: "Bundling & Poly-bagging", desc: "Expert packaging for multi-packs." },
                 { title: "Made in China Stickers", desc: "Full compliance with US Customs (CBP) mandatory markings." }
             ],
@@ -62,7 +83,7 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
             howTitle: "Four Steps from Supplier Dispatch to FBA «Checked-in» Status",
             steps: [
                 { title: "Create Shipment", desc: "Send us your FNSKU and Carton labels in PDF." },
-                { title: "Order to Warehouse", desc: "Ship your goods from the factory to our Shenzhen hub." },
+                { title: "Order to Warehouse", desc: <>Ship your goods from {renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}, or your factory to our Shenzhen hub.</> },
                 { title: "Prep & Inspect", desc: "We label, inspect, and photograph your inventory." },
                 { title: "Final Delivery", desc: "We ship and track your cargo until it's \"Checked-in\" at the FBA warehouse." }
             ],
@@ -160,7 +181,7 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
                 {
                     icon: Activity,
                     title: "Peak Season Readiness: Prime Day & Black Friday",
-                    text: "In logistics, \"on time\" means arriving before the congestion starts. During Q4 and major sales events, the Pacific routes become a bottleneck.",
+                    text: <>In logistics, "on time" means arriving before the congestion starts. During Q4, Golden Week, and {renderLink('blog/chinese-holidays-calendar-2026', 'Chinese holidays')}, Pacific routes become a bottleneck.</>,
                     list: [
                         "Guaranteed Space: We use our Tier-1 carrier relationships to book space 2-3 weeks in advance during Golden Week, Prime Day, and Black Friday peaks.",
                         "Congestion Bypass: We prioritize \"Fast Sea\" routes (like Matson) that utilize dedicated terminals, ensuring your stock isn't sitting on a ship in San Pedro Bay while your \"Out of Stock\" badge is showing on Amazon.",
@@ -180,21 +201,21 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
             subtitle: "Масштабируйте свой бизнес на Amazon в США без головной боли с логистикой. Мы предоставляем специализированный мост \"Фабрика - FBA\" с профессиональным препом и гарантированным таможенным оформлением.",
             
             seamlessTitle: "Приёмка в хабах ONT8, FTW1, CLT2 и JFK8 с растаможкой под ключ",
-            seamlessText: "Независимо того, назначен ли ваш инвентарь на ONT8, FTW1, CLT2 или JFK8, HappyBox гарантирует прибытие товаров вовремя и в полном соответствии со строгими политиками приема Amazon.",
+            seamlessText: <>Независимо того, назначен ли ваш инвентарь на ONT8, FTW1, CLT2 или JFK8, HappyBox организует {renderLink('usa', 'DDP-доставку из Китая в США')}, гарантируя прибытие товаров вовремя и в полном соответствии со строгими политиками приема Amazon.</>,
             ddpTitle: "DDP (Delivered Duty Paid)",
             ddpText: "Единая цена, которая покрывает всё - фрахт, таможенные бонды, подачу ISF и все импортные пошлины США.",
             minWeightTitle: "Минимум от 0.1 кг",
-            minWeightText: "Независимо от того, запускаете ли вы образец PL (Private Label) или пополняете запасы в 40-футовом контейнере, мы поможем.",
+            minWeightText: "Независимо того, запускаете ли вы образец PL (Private Label) или пополняете запасы в 40-футовом контейнере, мы поможем.",
 
             ratesTitle: "Стоимость и сроки перевозки: авиа от $10/кг и море от $1.2/кг",
             ratesAir: { method: "Авиадоставка", price: "От $10/кг", time: "5-9 дней", bestFor: "Срочные пополнения и запуски" },
             ratesSea: { method: "Морская доставка", price: "От $1.2/кг", time: "25-35 дней", bestFor: "Объемный инвентарь и высокая маржа" },
 
             prepTitle: "Подготовка партии в Шэньчжэне: FNSKU-стикеры, проверка брака и упаковка",
-            prepSubtitle: "Не ждите обнаружения ошибок в маркировке по прибытии товаров в США. Мы всё исправляем на нашем складе в Шэньчжэне:",
+            prepSubtitle: <>Не ждите обнаружения ошибок в маркировке по прибытии товаров в США. Мы всё исправляем на нашем {renderLink('warehousing', 'складе и фулфилмент-центре в Шэньчжэне')}:</>,
             prepItems: [
                 { title: "Маркировка FNSKU", desc: "Точное нанесение штрих-кода." },
-                { title: "Строгая инспекция качества", desc: "Выявляем дефекты до того, как они покинут Китай." },
+                { title: "Строгая инспекция качества", desc: <>Проводим {renderLink('inspection', 'предварительную проверку качества')} и выявляем дефекты до того, как они покинут Китай.</> },
                 { title: "Бандлы и Полибеги", desc: "Экспертная упаковка для мультипаков." },
                 { title: "Стикеры Made in China", desc: "Полное соответствие обязательным требованиям Таможни США (CBP)." }
             ],
@@ -209,7 +230,7 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
             howTitle: "Четыре этапа работы: от получения PDF-этикеток до статуса «Checked-in»",
             steps: [
                 { title: "Создайте Шипмент", desc: "Отправьте нам ваши FNSKU и Carton labels в PDF." },
-                { title: "Заказ на Склад", desc: "Отправьте товары с фабрики на наш хаб в Шэньчжэне." },
+                { title: "Заказ на Склад", desc: <>Отправьте товары с {renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')} или напрямую с фабрики на наш хаб в Шэньчжэне.</> },
                 { title: "Преп и Инспекция", desc: "Мы маркируем, проверяем и фотографируем ваш инвентарь." },
                 { title: "Финальная доставка", desc: "Мы отправляем и отслеживаем груз до статуса \"Checked-in\" на складе FBA." }
             ],
@@ -307,7 +328,7 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
                 {
                     icon: Activity,
                     title: "Готовность к пиковым сезонам: Prime Day & Black Friday",
-                    text: "В логистике \"вовремя\" значит прибыть до начала пробок в тихоокеанских портах во время Q4.",
+                    text: <>В логистике «вовремя» значит прибыть до начала пробок в тихоокеанских портах во время Q4 и {renderLink('blog/chinese-holidays-calendar-2026', 'китайских праздников')}.</>,
                     list: [
                         "Гарантия места: Бронируем места за 2-3 недели до Золотой недели, Prime Day и Черной пятницы.",
                         "Обход пробок: Приоритет быстрым линиям (например, Matson) с собственными терминалами.",

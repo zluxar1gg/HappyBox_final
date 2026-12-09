@@ -16,6 +16,27 @@ export const IndonesiaShippingPage: React.FC<IndonesiaShippingPageProps> = ({
     onBack,
     onNavigate
 }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const fullContent: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "Indonesia-Direct Line",
@@ -61,12 +82,12 @@ export const IndonesiaShippingPage: React.FC<IndonesiaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Free Warehouse Consolidation",
-                    desc: "Shop from Taobao, 1688, or multiple suppliers. We collect your packages at our Shenzhen hub, verify them, and combine them into one optimized shipment to slash your costs."
+                    desc: <>Shop from Taobao, {renderLink('1688', '1688')}, or multiple suppliers. We {renderLink('warehousing', 'collect your packages at our Shenzhen hub')}, verify them, and combine them into one optimized shipment to slash your costs.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Pre-Shipment Quality Buffer",
-                    desc: "We inspect your items and send photos before they leave China. Catching factory defects in Shenzhen saves you from the impossible task of returning goods from Jakarta back to China."
+                    desc: <>We {renderLink('inspection', 'inspect your items and send photos')} before they leave China. Catching factory defects in Shenzhen saves you from the impossible task of returning goods from Jakarta back to China.</>
                 }
             ],
             fearsTitle: "NPWP Exemption, SNI / BPOM Compliance & Sea CBM Calculation",
@@ -87,7 +108,7 @@ export const IndonesiaShippingPage: React.FC<IndonesiaShippingPageProps> = ({
             stepsTitle: "4 Steps from Taobao or Factory Order to JNE & J&T Delivery Across Java & Bali",
             steps: [
                 "Get Your China Address: We provide you with your dedicated shipping address and user ID for our Shenzhen warehouse.",
-                "Supplier Delivery: You input this address into Taobao/1688 or provide it directly to your Alibaba manufacturer.",
+                <>Supplier Delivery: You input this address into Taobao/1688 or provide it directly to your {renderLink('alibaba', 'Alibaba')} manufacturer.</>,
                 "QC & Consolidation: As your boxes arrive, we log them, take verification photos, and combine them to eliminate excess volume.",
                 "Transit & Last-Mile: Your cargo clears customs in Jakarta, and we hand it over to trusted domestic networks (JNE, J&T) to reach your final address on Java, Bali, Sumatra, or other islands."
             ],
@@ -219,12 +240,12 @@ export const IndonesiaShippingPage: React.FC<IndonesiaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Бесплатная консолидация",
-                    desc: "Покупайте на Taobao, 1688 или у разных поставщиков Alibaba. Мы соберем ваши посылки в Шэньчжэне, проверим и объединим в одну коробку, чтобы вы сэкономили на доставке."
+                    desc: <>Покупайте на Taobao, {renderLink('1688', '1688')} или у разных поставщиков {renderLink('alibaba', 'Alibaba')}. Мы {renderLink('warehousing', 'соберем ваши посылки в Шэньчжэне')}, проверим и объединим в одну коробку, чтобы вы сэкономили на доставке.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Проверка качества до отправки",
-                    desc: "Мы проверяем товары и отправляем фото до их отъезда из Китая. Ловим фабричный брак в Шэньчжэне, избавляя вас от невыполнимой задачи возврата товара из Джакарты в Китай."
+                    desc: <>Мы {renderLink('inspection', 'проверяем товары и отправляем фото')} до их отъезда из Китая. Ловим фабричный брак в Шэньчжэне, избавляя вас от невыполнимой задачи возврата товара из Джакарты в Китай.</>
                 }
             ],
             fearsTitle: "Оформление без ИНН (NPWP), провоз без SNI/BPOM и расчёт кубатуры CBM",

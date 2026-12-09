@@ -16,6 +16,27 @@ export const ArgentinaShippingPage: React.FC<ArgentinaShippingPageProps> = ({
     onBack,
     onNavigate
 }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const fullContent: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "Argentina-Direct Line",
@@ -56,7 +77,7 @@ export const ArgentinaShippingPage: React.FC<ArgentinaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Free Warehouse Consolidation",
-                    desc: "Shop from Taobao, 1688, or multiple factories on Alibaba. We collect your packages at our Shenzhen hub, check them, and consolidate them into a single shipment to reduce your total cost."
+                    desc: <>Shop from Taobao, {renderLink('1688', '1688')}, or multiple factories on {renderLink('alibaba', 'Alibaba')}. We {renderLink('warehousing', 'collect your packages at our Shenzhen hub')}, check them, and consolidate them into a single shipment to reduce your total cost.</>
                 },
                 {
                     icon: Check,
@@ -66,7 +87,7 @@ export const ArgentinaShippingPage: React.FC<ArgentinaShippingPageProps> = ({
                 {
                     icon: HelpCircle,
                     title: "Pre-Shipment Quality Check",
-                    desc: "We inspect your items and send photos/videos before they leave China. Returning a defective product from Argentina back to China is practically impossible—we catch errors at the source."
+                    desc: <>We {renderLink('inspection', 'inspect your items and send photos/videos')} before they leave China. Returning a defective product from Argentina back to China is practically impossible—we catch errors at the source.</>
                 }
             ],
             fearsTitle: "Zero IVA Surprises, Volumetric Weight (/5000–6000) & All-Risk Insurance",
@@ -222,7 +243,7 @@ export const ArgentinaShippingPage: React.FC<ArgentinaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Бесплатная консолидация на складе",
-                    desc: "Покупайте на Taobao, 1688 или фабриках Алибабы. Мы соберем ваши посылки в Шэньчжэне, проверим и объединим в одну партию для снижения затрат."
+                    desc: <>Покупайте на Taobao, {renderLink('1688', '1688')} или фабриках {renderLink('alibaba', 'Алибабы')}. Мы {renderLink('warehousing', 'соберем ваши посылки в Шэньчжэне')}, проверим и объединим в одну партию для снижения затрат.</>
                 },
                 {
                     icon: Check,
@@ -232,7 +253,7 @@ export const ArgentinaShippingPage: React.FC<ArgentinaShippingPageProps> = ({
                 {
                     icon: HelpCircle,
                     title: "Проверка качества перед отправкой",
-                    desc: "Мы проверяем товары и отправляем фото/видео до того, как они покинут Китай. Вернуть бракованный продукт из Аргентины в Китай практически невозможно — мы ловим ошибки на месте."
+                    desc: <>Мы {renderLink('inspection', 'проверяем товары и отправляем фото/видео')} до того, как они покинут Китай. Вернуть бракованный продукт из Аргентины в Китай практически невозможно — мы ловим ошибки на месте.</>
                 }
             ],
             fearsTitle: "Уплата НДС (IVA) заранее, формула объёмного веса и страховка All-Risk",

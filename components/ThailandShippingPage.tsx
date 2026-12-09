@@ -23,6 +23,27 @@ export const ThailandShippingPage: React.FC<ThailandShippingPageProps> = ({
   onBack,
   onNavigate,
 }) => {
+  const renderLink = (target: string, label: string) => {
+    const prefix = language === "ru" ? "/ru" : "";
+    const cleanTarget = target.replace(/^\/+/, "");
+    const href = `${prefix}/${cleanTarget}`;
+    return (
+      <a
+        href={href}
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          if (onNavigate) {
+            e.preventDefault();
+            onNavigate(cleanTarget);
+          }
+        }}
+        className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+      >
+        {label}
+      </a>
+    );
+  };
+
   const fullContent: Record<"en" | "ru", DestinationContent> = {
         en: {
             badge: "Thailand-Direct Line",
@@ -63,7 +84,7 @@ export const ThailandShippingPage: React.FC<ThailandShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Free Warehouse Consolidation",
-                    desc: "Shop from different sellers on Taobao, 1688, or Alibaba. We will collect all your packages at our Shenzhen warehouse and combine them into one neat box to save you money on shipping."
+                    desc: <>Shop from different sellers on Taobao, {renderLink("1688", "1688")}, or {renderLink("alibaba", "Alibaba")}. We will {renderLink("warehousing", "collect all your packages at our Shenzhen warehouse")} and combine them into one neat box to save you money on shipping.</>
                 },
                 {
                     icon: HelpCircle,
@@ -73,7 +94,7 @@ export const ThailandShippingPage: React.FC<ThailandShippingPageProps> = ({
                 {
                     icon: ShieldCheck,
                     title: "Real Inspection Photos",
-                    desc: "We open and take photos of your items upon arrival in Shenzhen so you can check the quality before the goods cross the border."
+                    desc: <>We {renderLink("inspection", "open and take photos of your items")} upon arrival in Shenzhen so you can check the quality before the goods cross the border.</>
                 }
             ],
             fearsTitle: "Thai Customs Rules, Volumetric Weight (/6000) & All-Risk Insurance",
@@ -229,7 +250,7 @@ export const ThailandShippingPage: React.FC<ThailandShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Бесплатная консолидация складом",
-                    desc: "Покупайте у разных продавцов на Taobao, 1688 или Alibaba. Мы соберем все ваши посылки на складе в Шэньчжэне и объединим в одну аккуратную коробку для экономии."
+                    desc: <>Покупайте у разных продавцов на Taobao, {renderLink("1688", "1688")} или {renderLink("alibaba", "Alibaba")}. Мы {renderLink("warehousing", "соберем все ваши посылки на складе в Шэньчжэне")} и объединим в одну аккуратную коробку для экономии.</>
                 },
                 {
                     icon: HelpCircle,
@@ -239,7 +260,7 @@ export const ThailandShippingPage: React.FC<ThailandShippingPageProps> = ({
                 {
                     icon: ShieldCheck,
                     title: "Реальные фотографии с проверки",
-                    desc: "Мы открываем и фотографируем ваши товары по прибытии в Шэньчжэнь, чтобы вы могли проверить их качество еще до пересечения границы."
+                    desc: <>Мы {renderLink("inspection", "открываем и фотографируем ваши товары")} по прибытии в Шэньчжэнь, чтобы вы могли проверить их качество еще до пересечения границы.</>
                 }
             ],
             fearsTitle: "Расчёт объёмного веса (/6000), тайская таможня и страховка грузов",

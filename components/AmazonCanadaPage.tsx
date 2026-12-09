@@ -24,6 +24,27 @@ export const AmazonCanadaPage: React.FC<AmazonCanadaPageProps> = ({ language, se
         window.scrollTo(0, 0);
     }, []);
 
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "Amazon FBA Canada Logistics",
@@ -33,11 +54,11 @@ export const AmazonCanadaPage: React.FC<AmazonCanadaPageProps> = ({ language, se
             subtitle: "Expanding your business to Amazon.ca requires a partner who understands the complexity of Canadian customs and the vast geography of the Great White North. We provide a direct, stress-free link from your Chinese factory to every FBA warehouse in Canada.",
             
             seamlessTitle: "Direct Customs-Cleared Freight to YVR1, YYZ4 & YUL2 (GST/HST Included)",
-            seamlessText: "From YVR1 (Vancouver) to YYZ4 (Toronto) and YUL2 (Montreal), HappyBox ensures your inventory is cleared, prepped, and delivered without hidden fees or border delays.",
+            seamlessText: <>From YVR1 (Vancouver) to YYZ4 (Toronto) and YUL2 (Montreal), HappyBox handles {renderLink('canada', 'DDP shipping from China to Canada')} so your inventory is cleared, prepped, and delivered without hidden fees or border delays.</>,
             ddpTitle: "Total DDP (Delivered Duty Paid)",
             ddpText: "We handle the CBSA (Canada Border Services Agency) clearance and pay all GST/HST and import duties upfront. You get one all-inclusive price.",
             minWeightTitle: "Shenzhen Prep Center",
-            minWeightText: "We fix all labeling and packaging issues at the source, ensuring your goods meet 100% of Amazon.ca’s inbound requirements.",
+            minWeightText: <>At our {renderLink('warehousing', 'Shenzhen warehouse and prep center')}, we fix all labeling and packaging issues at the source, ensuring your goods meet 100% of Amazon.ca’s inbound requirements.</>,
 
             ratesTitle: "Rates & Transit Times: Air from $11/kg (6–10d) & Sea+Rail from $1.5/kg",
             ratesAir: { method: "Direct Air FBA", price: "From $11/kg", time: "6–10 days", bestFor: "Product launches & stock-outs" },
@@ -48,14 +69,14 @@ export const AmazonCanadaPage: React.FC<AmazonCanadaPageProps> = ({ language, se
             prepSubtitle: "Amazon.ca and Canadian federal law (Consumer Packaging and Labelling Act) often require product info in English/French. Failing to comply risks rejected shipments.",
             prepItems: [
                 { title: "Shenzhen Prep Advantage", desc: "We don’t just apply barcodes. We can print bilingual stickers or swap packaging at our Shenzhen warehouse." },
-                { title: "Compliance Check", desc: "We verify if your category requires bilingual warnings or fiber content before leaving China." },
+                { title: "Compliance Check", desc: <>We run {renderLink('inspection', 'pre-shipment quality and compliance inspection')} and verify if your category requires bilingual warnings or fiber content before leaving China.</> },
                 { title: "Free Re-boxing", desc: "We provide compression services for soft goods to minimize your billable volumetric weight." },
                 { title: "No Relabeling Costs in Canada", desc: "Save massive relabeling costs by preparing everything correctly at the source." }
             ],
 
             fearsTitle: "CBSA Pre-Audits, Toronto Rail Routing & Cross-Country Tracking",
             fears: [
-                { q: "Will my goods get stuck at the border?", a: "The CBSA is known for rigorous inspections. We mitigate this by pre-auditing your Commercial Invoice and HS Codes in Shenzhen. We ensure your 'Made in China' markings are permanent and visible—the #1 reason for Canadian customs delays." },
+                { q: "Will my goods get stuck at the border?", a: <>The CBSA is known for rigorous inspections. Whether you source from {renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}, or direct factories, we mitigate border risks by pre-auditing your Commercial Invoice and HS Codes in Shenzhen and ensuring permanent 'Made in China' markings.</> },
                 { q: "Is shipping to Toronto too expensive?", a: "Direct air to Toronto is costly. Our Sea + Rail consolidation allows you to pay 'West Coast' ocean rates while still getting your goods into the heart of Ontario’s FBA network." },
                 { q: "What if my inventory is lost in the vast Canadian wilderness?", a: "Canada is huge. We use end-to-end tracking that covers the ocean crossing, the rail journey across the Rockies, and the final truck delivery to the FBA dock." }
             ],
@@ -110,7 +131,7 @@ export const AmazonCanadaPage: React.FC<AmazonCanadaPageProps> = ({ language, se
                 {
                     icon: Clock,
                     title: "Smart Inventory: Drip-Feeding for Amazon.ca",
-                    text: "Storage fees in Canadian fulfillment centers are among the highest in the world during the holiday peak.",
+                    text: <>Storage fees in Canadian fulfillment centers are among the highest in the world during the holiday peak — especially around {renderLink('blog/chinese-holidays-calendar-2026', 'Chinese production holidays')} and Q4. Also shipping to the US? Check our {renderLink('amazon', 'Amazon FBA USA logistics')}.</>,
                     list: [
                         "Avoid the Trap: Don't fall for the 'Q4 Storage Trap.' Store bulk inventory in our Shenzhen facility for free or at a fraction of the cost.",
                         "Agile Restocking: We 'drip-feed' 50–100 kg batches via Air or Fast Sea as your stock levels dip.",
@@ -150,11 +171,11 @@ export const AmazonCanadaPage: React.FC<AmazonCanadaPageProps> = ({ language, se
             subtitle: "Выход на Amazon.ca требует партнера, который понимает сложность таможни Канады (CBSA) и географию страны. Мы обеспечиваем прямую доставку от фабрики до любого склада FBA в Канаде без лишнего стресса.",
             
             seamlessTitle: "Растаможка CBSA, уплата GST/HST и поставка в хабы YVR1, YYZ4 и YUL2",
-            seamlessText: "От YVR1 (Ванкувер) до YYZ4 (Торонто) и YUL2 (Монреаль). HappyBox гарантирует, что ваши товары будут очищены, подготовлены и доставлены без скрытых платежей и задержек на границе.",
+            seamlessText: <>От YVR1 (Ванкувер) до YYZ4 (Торонто) и YUL2 (Монреаль). HappyBox организует {renderLink('canada', 'DDP-доставку из Китая в Канаду')}, гарантируя, что ваши товары будут очищены, подготовлены и доставлены без скрытых платежей и задержек на границе.</>,
             ddpTitle: "Полный DDP (Delivered Duty Paid)",
             ddpText: "Мы берем на себя оформление на таможне CBSA и заранее оплачиваем GST/HST и пошлины. Вы получаете итоговую стоимость \"всё включено\".",
             minWeightTitle: "Преп-центр в Шэньчжэне",
-            minWeightText: "Решаем все вопросы с этикетками и упаковкой прямо у источника, гарантируя 100% соответствие требованиям Amazon.ca.",
+            minWeightText: <>На нашем {renderLink('warehousing', 'складе и преп-центре в Шэньчжэне')} решаем все вопросы с этикетками и упаковкой прямо у источника, гарантируя 100% соответствие требованиям Amazon.ca.</>,
 
             ratesTitle: "Тарифы и сроки: авиа от $11/кг (6–10 дн.) и Море + Ж/Д от $1.5/кг",
             ratesAir: { method: "Прямое Авиа FBA", price: "От $11/кг", time: "6–10 дней", bestFor: "Запуски и срочное пополнение" },
@@ -165,14 +186,14 @@ export const AmazonCanadaPage: React.FC<AmazonCanadaPageProps> = ({ language, se
             prepSubtitle: "Amazon.ca и Канадский закон часто требуют информацию на двух языках. Несоблюдение ведет к отказу или блокировке листингов.",
             prepItems: [
                 { title: "Преимущество Шэньчжэня", desc: "Мы не просто клеим штрих-коды. Наносим двуязычные стикеры или меняем упаковку на складе в Шэньчжэне." },
-                { title: "Комплаенс-чеки", desc: "Помогаем проверить, нужны ли вашей категории (игрушки, текстиль, электроника) особые предупреждения." },
+                { title: "Комплаенс-чеки", desc: <>Проводим {renderLink('inspection', 'инспекцию товара до отправки')} и помогаем проверить, нужны ли вашей категории (игрушки, текстиль, электроника) особые предупреждения.</> },
                 { title: "Бесплатная переупаковка", desc: "Мы сжимаем мягкие товары для минимизации вашего расчетного объемного веса." },
                 { title: "Никаких трат в Канаде", desc: "Сэкономьте огромные суммы на релейблинге на территории Канады." }
             ],
 
             fearsTitle: "Пре-аудит инвойсов, бюджетный маршрут в Торонто и сквозной трекинг",
             fears: [
-                { q: "Застрянет ли груз на границе?", a: "CBSA очень строги. Мы минимизируем риск через пре-аудит инвойсов и кодов ТН ВЭД (HS) в Шэньчжэне. Также строго следим за долговечной маркировкой 'Made in China'." },
+                { q: "Застрянет ли груз на границе?", a: <>CBSA очень строги. При поставках с {renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')} или напрямую с фабрик мы минимизируем риск через пре-аудит инвойсов и кодов ТН ВЭД (HS) в Шэньчжэне и строгий контроль маркировки 'Made in China'.</> },
                 { q: "Не слишком ли дорого везти в Торонто?", a: "Прямое авиа в Торонто дорогое. Наш мультимодальный путь 'Море + Ж/Д' позволяет платить по тарифам 'Западного побережья' и доставлять вглубь сети FBA в Онтарио." },
                 { q: "Не потеряется ли товар в дикой Канаде?", a: "Канада огромна. Мы используем сквозной трекинг для океана, поездов через Скалистые горы и финального трака на рампу FBA." }
             ],
@@ -227,7 +248,7 @@ export const AmazonCanadaPage: React.FC<AmazonCanadaPageProps> = ({ language, se
                 {
                     icon: Clock,
                     title: "Смарт Инвентарь: Drip-Feeding",
-                    text: "Хранение в FBA Канаде в пиковый сезон самое дорогое.",
+                    text: <>Хранение в FBA Канаде в пиковый сезон самое дорогое — особенно в период Q4 и {renderLink('blog/chinese-holidays-calendar-2026', 'праздников в Китае')}. Если вы также поставляете в США, посмотрите наш раздел {renderLink('amazon', 'логистики для Amazon FBA USA')}.</>,
                     list: [
                         "Избегайте 'Ловушки Q4': храните объем партии товара у нас в Шэньчжэне (первые 30 дней бесплатно).",
                         "Agile подвоз: Отправляем партиями по 50-100 кг по воздуху или быстрому морю по мере падения стока.",

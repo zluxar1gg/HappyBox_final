@@ -16,6 +16,27 @@ export const GeorgiaShippingPage: React.FC<GeorgiaShippingPageProps> = ({
     onBack,
     onNavigate
 }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const fullContent: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "Georgia-Direct Line",
@@ -56,17 +77,17 @@ export const GeorgiaShippingPage: React.FC<GeorgiaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Free Warehouse Consolidation",
-                    desc: "Shop from multiple vendors on 1688, Taobao, or Poizon. We collect your packages at our Shenzhen hub and combine them into one optimized box to drastically cut your shipping fees."
+                    desc: <>Shop from multiple vendors on {renderLink('1688', '1688')}, Taobao, or {renderLink('poizon', 'Poizon')}. We {renderLink('warehousing', 'collect your packages at our Shenzhen hub')} and combine them into one optimized box to drastically cut your shipping fees.</>
                 },
                 {
                     icon: Check,
                     title: "No Minimums for Air Freight",
-                    desc: "Shipping a single 1 kg package from Taobao or a small sample from an Alibaba manufacturer? We accept shipments of all sizes."
+                    desc: <>Shipping a single 1 kg package from Taobao or a small sample from an {renderLink('alibaba', 'Alibaba')} manufacturer? We accept shipments of all sizes.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Bao'an Quality Buffer",
-                    desc: "We inspect your items and send photos before they leave China. Returning a broken or incorrect item from Georgia to China is incredibly expensive—we catch factory errors at the source."
+                    desc: <>We {renderLink('inspection', 'inspect your items and send photos')} before they leave China. Returning a broken or incorrect item from Georgia to China is incredibly expensive—we catch factory errors at the source.</>
                 }
             ],
             fearsTitle: "Tbilisi Customs Exemption, Volumetric Weight (/6000) & Ferry Transit Insurance",
@@ -209,17 +230,17 @@ export const GeorgiaShippingPage: React.FC<GeorgiaShippingPageProps> = ({
                 {
                     icon: Box,
                     title: "Бесплатная консолидация",
-                    desc: "Заказывайте у разных продавцов (1688, Taobao, Poizon). Мы соберем ваши посылки в Шэньчжэне и объединим в одну коробку, чтобы вы не переплачивали."
+                    desc: <>Заказывайте у разных продавцов ({renderLink('1688', '1688')}, Taobao, {renderLink('poizon', 'Poizon')}). Мы {renderLink('warehousing', 'соберем ваши посылки в Шэньчжэне')} и объединим в одну коробку, чтобы вы не переплачивали.</>
                 },
                 {
                     icon: Check,
                     title: "Нет минимального веса для Авиа",
-                    desc: "Хотите отправить одну посылку на 1 кг с Taobao или мелкий образец с Alibaba? Мы принимаем грузы любого размера."
+                    desc: <>Хотите отправить одну посылку на 1 кг с Taobao или мелкий образец с {renderLink('alibaba', 'Alibaba')}? Мы принимаем грузы любого размера.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Проверка качества (QC)",
-                    desc: "Мы проверяем товары и отправляем фото до того, как они покинут склад в Китае. Вернуть брак из Грузии в Китай невероятно дорого — мы ловим ошибки на старте."
+                    desc: <>Мы {renderLink('inspection', 'проверяем товары и отправляем фото')} до того, как они покинут склад в Китае. Вернуть брак из Грузии в Китай невероятно дорого — мы ловим ошибки на старте.</>
                 }
             ],
             fearsTitle: "Оформление без визита на таможню, расчёт объёмного веса и страховка груза",

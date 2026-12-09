@@ -16,6 +16,27 @@ export const SouthAfricaShippingPage: React.FC<SouthAfricaShippingPageProps> = (
     onBack,
     onNavigate
 }) => {
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const fullContent: Record<'en' | 'ru', DestinationContent> = {
         en: {
             badge: "South Africa-Direct Line",
@@ -61,12 +82,12 @@ export const SouthAfricaShippingPage: React.FC<SouthAfricaShippingPageProps> = (
                 {
                     icon: Box,
                     title: "Free Multi-Supplier Consolidation",
-                    desc: "Buy from multiple manufacturers on Alibaba or individual merchants on 1688. We collect your packages at our Shenzhen hub, strip away unnecessary factory packaging to save space, and consolidate them into a single shipment."
+                    desc: <>Buy from multiple manufacturers on {renderLink('alibaba', 'Alibaba')} or individual merchants on {renderLink('1688', '1688')}. We {renderLink('warehousing', 'collect your packages at our Shenzhen hub')}, strip away unnecessary factory packaging to save space, and consolidate them into a single shipment.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Secure Quality Inspections",
-                    desc: "Finding out a machine or batch of products is defective after it reaches Johannesburg is a financial nightmare. Our Shenzhen team inspects your cargo and verifies your order before it ever boards a plane or ship."
+                    desc: <>Finding out a machine or batch of products is defective after it reaches Johannesburg is a financial nightmare. Our {renderLink('inspection', 'Shenzhen team inspects your cargo')} and verifies your order before it ever boards a plane or ship.</>
                 }
             ],
             fearsTitle: "10% VAT Upliftment Included, No Import Code & All-Risk Marine Insurance",
@@ -209,12 +230,12 @@ export const SouthAfricaShippingPage: React.FC<SouthAfricaShippingPageProps> = (
                 {
                     icon: Box,
                     title: "Бесплатная консолидация",
-                    desc: "Покупайте у разных заводов Alibaba или продавцов 1688. Мы соберем ваши посылки на нашем складе в Шэньчжэне, уберем лишние коробки и объединим все в одну отправку."
+                    desc: <>Покупайте у разных заводов {renderLink('alibaba', 'Alibaba')} или продавцов {renderLink('1688', '1688')}. Мы {renderLink('warehousing', 'соберем ваши посылки на нашем складе в Шэньчжэне')}, уберем лишние коробки и объединим все в одну отправку.</>
                 },
                 {
                     icon: HelpCircle,
                     title: "Гарантированный контроль качества",
-                    desc: "Узнать о браке станка или партии товара по прибытии в Йоханнесбург — финансовая катастрофа. Наша команда проверяет и делает фото в Шэньчжэне до того, как груз попадет на корабль."
+                    desc: <>Узнать о браке станка или партии товара по прибытии в Йоханнесбург — финансовая катастрофа. Наша команда {renderLink('inspection', 'проверяет и делает фото в Шэньчжэне')} до того, как груз попадет на корабль.</>
                 }
             ],
             fearsTitle: "Уплата 15% VAT с надбавкой 10% заранее, оформление без кода и страховка",

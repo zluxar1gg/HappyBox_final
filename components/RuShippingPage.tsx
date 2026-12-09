@@ -21,6 +21,27 @@ export const RuShippingPage: React.FC<RuShippingPageProps> = ({ language, setLan
         window.scrollTo(0, 0);
     }, []);
 
+    const renderLink = (target: string, label: string) => {
+        const prefix = language === 'ru' ? '/ru' : '';
+        const cleanTarget = target.replace(/^\/+/, '');
+        const href = `${prefix}/${cleanTarget}`;
+        return (
+            <a
+                href={href}
+                onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(cleanTarget);
+                    }
+                }}
+                className="text-brand-blue underline underline-offset-4 decoration-brand-blue/40 hover:decoration-brand-blue font-semibold transition-colors"
+            >
+                {label}
+            </a>
+        );
+    };
+
     const content = {
         en: {
             badge: "Russia-Direct Line",
@@ -61,12 +82,12 @@ export const RuShippingPage: React.FC<RuShippingPageProps> = ({ language, setLan
                 {
                     icon: CreditCard,
                     title: "Payment Assistance",
-                    desc: "We help with official payments to Chinese suppliers via trusted payment agents. 2026 Compliance."
+                    desc: <>We help with official payments to Chinese suppliers ({renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}) via trusted payment agents. 2026 Compliance.</>
                 },
                 {
                     icon: Check,
                     title: "Chestny Znak Labeling",
-                    desc: "We perform mandatory labeling (Data Matrix) directly at our warehouse in China before shipping."
+                    desc: <>We perform mandatory labeling (Data Matrix) directly at our {renderLink('warehousing', 'warehouse in China')} before shipping.</>
                 },
                 {
                     icon: Lock,
@@ -78,11 +99,11 @@ export const RuShippingPage: React.FC<RuShippingPageProps> = ({ language, setLan
             fearsList: [
                 {
                     q: "How does simplified Cargo shipping work and is insurance included?",
-                    a: "Under Standard Cargo (from $2.5/kg, 15–25 days), your shipment travels via our classic simplified route without complex foreign-trade contracts, and cargo insurance is already included."
+                    a: <>Under Standard Cargo (from $2.5/kg, 15–25 days), your shipment travels via our classic simplified route without complex foreign-trade contracts — with optional {renderLink('inspection', 'pre-shipment quality inspection')} in China — and cargo insurance is already included.</>
                 },
                 {
                     q: "What is the minimum weight and can you help pay Chinese suppliers?",
-                    a: "There is no minimum weight requirement — we ship from 0.1 kg. We also assist with invoice payments to Chinese suppliers via trusted agents and apply mandatory Chestny Znak (Data Matrix) labeling at our warehouse in China before dispatch."
+                    a: <>There is no minimum weight requirement — we ship everything from personal {renderLink('taobao', 'Taobao')} parcels starting at 0.1 kg to wholesale batches. We also assist with invoice payments to Chinese suppliers via trusted agents and apply mandatory Chestny Znak (Data Matrix) labeling at our warehouse in China before dispatch.</>
                 },
                 {
                     q: "When should I choose White TIR Auto from $1.6/kg?",
@@ -138,12 +159,12 @@ export const RuShippingPage: React.FC<RuShippingPageProps> = ({ language, setLan
                 {
                     icon: CreditCard,
                     title: "Валютный контроль",
-                    desc: "Помогаем с официальной оплатой инвойсов китайским поставщикам через проверенных агентов."
+                    desc: <>Помогаем с официальной оплатой инвойсов китайским поставщикам ({renderLink('1688', '1688')}, {renderLink('alibaba', 'Alibaba')}) через проверенных агентов.</>
                 },
                 {
                     icon: Check,
                     title: "Честный Знак",
-                    desc: "Осуществляем маркировку товара непосредственно на складе в Китае перед отправкой."
+                    desc: <>Осуществляем маркировку товара непосредственно на {renderLink('warehousing', 'складе в Китае')} перед отправкой.</>
                 },
                 {
                     icon: Lock,
@@ -155,11 +176,11 @@ export const RuShippingPage: React.FC<RuShippingPageProps> = ({ language, setLan
             fearsList: [
                 {
                     q: "Как работает упрощенная доставка карго и включена ли страховка?",
-                    a: "В формате «Стандарт Карго» (от $2.5/кг, срок 15–25 дней) груз идет по классическому упрощенному маршруту без сложных внешнеторговых контрактов, а страховка уже включена."
+                    a: <>В формате «Стандарт Карго» (от $2.5/кг, срок 15–25 дней) груз идет по классическому упрощенному маршруту без сложных внешнеторговых контрактов (при необходимости проводим {renderLink('inspection', 'предварительную проверку товара')} в Китае), а страховка уже включена.</>
                 },
                 {
                     q: "От какого веса вы возите и помогаете ли с оплатой фабрикам?",
-                    a: "Минимального порога по весу нет — отправляем от 0.1 кг. Помогаем с оплатой инвойсов поставщикам через проверенных агентов и наносим маркировку «Честный Знак» прямо на складе в Китае."
+                    a: <>Минимального порога по весу нет — отправляем от 0.1 кг (от посылок с {renderLink('taobao', 'Taobao')} до коммерческих партий). Помогаем с оплатой инвойсов поставщикам через проверенных агентов и наносим маркировку «Честный Знак» прямо на складе в Китае.</>
                 },
                 {
                     q: "В каких случаях выбрать «белое» авто TIR от $1.6/кг?",

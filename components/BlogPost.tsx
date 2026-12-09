@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { Language } from "../utils/translations";
 import { getBlogPostBySlug, BlogBlock, blogPosts } from "../utils/blogData";
-import { ArrowLeft, Clock, Calendar, Send } from "lucide-react";
+import { ArrowLeft, Clock, Calendar, Send, ListChecks } from "lucide-react";
 import { trackLead } from "../utils/analytics";
 import { Contact } from "./Contact";
 import { Breadcrumbs } from "./Breadcrumbs";
@@ -74,10 +74,10 @@ export const BlogPost: React.FC<BlogPostProps> = ({ language, onNavigate }) => {
           return (
             <ul
               key={index}
-              className="list-disc list-inside text-base md:text-lg text-gray-700 leading-relaxed mb-6 space-y-2"
+              className="list-disc pl-6 text-base md:text-lg text-gray-700 leading-relaxed mb-6 space-y-2.5"
             >
               {block.content.map((item, i) => (
-                <li key={i}>{item}</li>
+                <li key={i} dangerouslySetInnerHTML={{ __html: item }} />
               ))}
             </ul>
           );
@@ -187,6 +187,16 @@ export const BlogPost: React.FC<BlogPostProps> = ({ language, onNavigate }) => {
     }
   };
 
+  const handleArticleClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const anchor = (e.target as HTMLElement | null)?.closest("a");
+    if (!anchor) return;
+    const href = anchor.getAttribute("href");
+    if (!href || !href.startsWith("/") || href.startsWith("//")) return;
+    e.preventDefault();
+    navigate(href);
+  };
+
   return (
     <div className="min-h-screen bg-cream pt-32 pb-20 px-6">
       <div className="container mx-auto max-w-5xl">
@@ -211,7 +221,8 @@ export const BlogPost: React.FC<BlogPostProps> = ({ language, onNavigate }) => {
               <Calendar size={16} /> {post.date}
             </span>
             <span className="flex items-center gap-1">
-              <Clock size={16} /> {post.readTime} min read
+              <Clock size={16} /> {post.readTime}{" "}
+              {language === "en" ? "min read" : "мин чтения"}
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-brand-dark mb-8 tracking-tight">
@@ -225,8 +236,40 @@ export const BlogPost: React.FC<BlogPostProps> = ({ language, onNavigate }) => {
           />
         </header>
 
+        {/* TL;DR Summary Card */}
+        {post.tldr && post.tldr.length > 0 && (
+          <aside
+            aria-label={language === "en" ? "Key takeaways" : "Коротко о главном"}
+            onClick={handleArticleClick}
+            className="mb-10 bg-white border border-brand-blue/20 border-l-4 border-l-brand-blue rounded-[24px] p-6 sm:p-8 shadow-sm"
+          >
+            <div className="flex items-center gap-2.5 mb-4">
+              <div className="w-8 h-8 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                <ListChecks size={18} />
+              </div>
+              <h2 className="text-base sm:text-lg font-extrabold text-brand-dark uppercase tracking-wide">
+                {language === "en" ? "TL;DR — Key Takeaways" : "Коротко о главном"}
+              </h2>
+            </div>
+            <ul className="space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+              {post.tldr.map((point, idx) => (
+                <li key={idx} className="flex items-start gap-3">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-brand-blue mt-2.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span dangerouslySetInnerHTML={{ __html: point }} />
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+
         {/* Article Content */}
-        <article className="prose prose-lg max-w-none prose-headings:font-bold prose-a:text-brand-blue">
+        <article
+          onClick={handleArticleClick}
+          className="prose prose-lg max-w-none prose-headings:font-bold prose-a:text-brand-blue prose-strong:text-brand-dark prose-strong:font-bold"
+        >
           {post.content.map((block, index) => renderBlock(block, index))}
         </article>
 
@@ -271,11 +314,19 @@ export const BlogPost: React.FC<BlogPostProps> = ({ language, onNavigate }) => {
           <Contact language={language} currentPage="blogPost" />
         </div>
 
-        {/* Related Posts */}
+        {/* Related Posts (Deterministic Circular Rotation) */}
         {(() => {
-          const relatedPosts = blogPosts
-            .filter((p) => p.language === language && p.slug !== post.slug)
-            .slice(0, 2);
+          const langPosts = blogPosts.filter((p) => p.language === language);
+          const currentIndex = langPosts.findIndex((p) => p.slug === post.slug);
+          const takeCount = Math.min(2, Math.max(0, langPosts.length - 1));
+          const relatedPosts =
+            currentIndex === -1
+              ? langPosts.slice(0, 2)
+              : Array.from(
+                  { length: takeCount },
+                  (_, offset) =>
+                    langPosts[(currentIndex + 1 + offset) % langPosts.length]
+                );
 
           if (relatedPosts.length === 0) return null;
 
@@ -292,6 +343,7 @@ export const BlogPost: React.FC<BlogPostProps> = ({ language, onNavigate }) => {
                       key={related.id}
                       href={relatedUrl}
                       onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                         e.preventDefault();
                         navigate(relatedUrl);
                       }}
