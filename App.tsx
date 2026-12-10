@@ -42,6 +42,7 @@ import { XianyuPage } from './components/XianyuPage';
 import { PinduoduoPage } from './components/PinduoduoPage';
 import { WeidianPage } from './components/WeidianPage';
 import { TaobaoPage } from './components/TaobaoPage';
+import { AboutPage } from './components/AboutPage';
 import { DynamicSeo } from './components/DynamicSeo';
 import { getBlogPostBySlug } from './utils/blogData';
 import { Language, translations } from './utils/translations';
@@ -87,7 +88,7 @@ const AppContent: React.FC<{ language: Language, isBlogPost?: boolean, isNotFoun
     }
   };
 
-  const validPages: PageType[] = ['usa', 'eu', 'uae', 'russia', 'taobao', '1688', 'alibaba', 'inspection', 'warehousing', 'amazon', 'amazon-canada', 'poizon', 'tmall', 'pinduoduo', 'xianyu', 'weidian', 'blog', 'destinations', 'canada', 'thailand', 'indonesia', 'argentina', 'south-africa', 'georgia', 'israel', 'australia', 'dashboard', 'admin'];
+  const validPages: PageType[] = ['usa', 'eu', 'uae', 'russia', 'taobao', '1688', 'alibaba', 'inspection', 'warehousing', 'amazon', 'amazon-canada', 'poizon', 'tmall', 'pinduoduo', 'xianyu', 'weidian', 'blog', 'destinations', 'canada', 'thailand', 'indonesia', 'argentina', 'south-africa', 'georgia', 'israel', 'australia', 'about', 'dashboard', 'admin'];
 
   // Determine current page from URL params
   let currentPage: PageType = 'home';
@@ -247,6 +248,15 @@ const AppContent: React.FC<{ language: Language, isBlogPost?: boolean, isNotFoun
           <Footer language={language} />
           <FloatingContact />
         </div>
+      );
+
+      if (currentPage === 'about') return (
+        <AboutPage
+          language={language}
+          setLanguage={setLanguage}
+          onNavigate={handleNavigate}
+          onBack={() => handleBack('home')}
+        />
       );
 
       // Dashboard page

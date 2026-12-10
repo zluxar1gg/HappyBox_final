@@ -30,6 +30,7 @@ export type PageType =
   | 'georgia'
   | 'israel'
   | 'australia'
+  | 'about'
   | 'dashboard'
   | 'admin'
   | '404';
@@ -286,6 +287,16 @@ export const seoMap: Record<string, { title: Record<Language, string>; desc: Rec
     desc: {
       en: 'Air and sea freight from China to Tel Aviv, Jerusalem, Haifa & Ashdod. Air from $15/kg (6–9d), LCL ocean from $1.2/kg (35–45d). Shenzhen QC & consolidation.',
       ru: 'Доставка грузов и посылок из Китая в Тель-Авив, Иерусалим, Хайфу и Ашдод. Авиа от $15/кг (6–9 дн.), море LCL от $1.2/кг (35–45 дн.). Консолидация и проверка в Шэньчжэне.',
+    },
+  },
+  about: {
+    title: {
+      en: 'About HappyBox: China Sourcing Team & Warehouses Since 2016',
+      ru: 'О компании HappyBox: команда и склады в Китае с 2016 года',
+    },
+    desc: {
+      en: 'Operating from Shenzhen & Guangzhou since 2016. Learn how the HappyBox team handles 0% fee purchasing, QC inspections, issue resolution, and global DDP shipping.',
+      ru: 'Команда HappyBox в Китае с 2016 года: собственные склады в Шэньчжэне и Гуанчжоу, 0% комиссия за выкуп, проверка качества, возврат брака до границы и доставка по миру.',
     },
   },
 };

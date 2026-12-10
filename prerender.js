@@ -35,7 +35,8 @@ const routesToPrerender = [
   '/south-africa', '/ru/south-africa',
   '/georgia', '/ru/georgia',
   '/israel', '/ru/israel',
-  '/australia', '/ru/australia'
+  '/australia', '/ru/australia',
+  '/about', '/ru/about'
 ];
 
 function stripFallbackSeoTags(html) {

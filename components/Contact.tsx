@@ -65,6 +65,7 @@ export const Contact: React.FC<ContactProps> = ({ language, currentPage = 'home'
         case 'pinduoduo': return 'Выкуп с Pinduoduo - проще простого с HappyBox!';
         case 'xianyu': return 'Выкуп с Xianyu - проще простого с HappyBox!';
         case 'weidian': return 'Выкуп с Weidian - проще простого с HappyBox!';
+        case 'about': return 'Напишите команде HappyBox в Китае';
         default: return 'Начните закупки и доставку из Китая уже сегодня';
       }
     } else {
@@ -83,6 +84,7 @@ export const Contact: React.FC<ContactProps> = ({ language, currentPage = 'home'
         case 'pinduoduo': return 'Shopping on Pinduoduo is easy with HappyBox!';
         case 'xianyu': return 'Shopping on Xianyu is easy with HappyBox!';
         case 'weidian': return 'Shopping on Weidian is easy with HappyBox!';
+        case 'about': return 'Talk directly to the HappyBox team in China';
         default: return 'Start Your Sourcing and Shipping from China Today';
       }
     }
@@ -105,6 +107,7 @@ export const Contact: React.FC<ContactProps> = ({ language, currentPage = 'home'
         case 'pinduoduo': return 'Поможем выкупить товары по самым выгодным ценам с Pinduoduo. Объединим множество мелких посылок в одну для экономии на доставке.';
         case 'xianyu': return 'Безопасный выкуп б/у и редких товаров с Xianyu (Idle Fish). Договоримся с продавцом, проверим состояние товара и надежно упакуем.';
         case 'weidian': return 'Выкуп товаров из магазинов Weidian. Удобный сервис для заказа эксклюзивных вещей напрямую от китайских продавцов.';
+        case 'about': return 'Отвечаем без ботов с понедельника по субботу по времени Китая (UTC+8). Подскажем адрес склада, рассчитаем доставку или поможем с выкупом.';
         default: return t.text;
       }
     } else {
@@ -123,6 +126,7 @@ export const Contact: React.FC<ContactProps> = ({ language, currentPage = 'home'
         case 'pinduoduo': return 'We will help you buy goods at the best prices from Pinduoduo. We consolidate multiple small parcels into one to save on shipping.';
         case 'xianyu': return 'Safe purchase of used and rare goods from Xianyu (Idle Fish). We negotiate with the seller, check the item\'s condition, and pack it securely.';
         case 'weidian': return 'Purchasing goods from Weidian stores. A convenient service for ordering exclusive items directly from Chinese sellers.';
+        case 'about': return 'Our managers reply without chatbots Monday through Saturday on China Standard Time (UTC+8). Reach out for warehouse IDs, quotes, or sourcing help.';
         default: return t.text;
       }
     }

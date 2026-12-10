@@ -165,6 +165,7 @@ export const Footer: React.FC<FooterProps> = ({ language }) => {
     company: {
       title: isRu ? 'Компания и Инфо' : 'Company & Legal',
       links: [
+        { label: isRu ? 'О компании HappyBox' : 'About HappyBox', path: '/about' },
         { label: isRu ? 'Блог и База Знаний' : 'Logistics Blog & Guides', path: '/blog' },
         { label: isRu ? 'Связь с менеджерами' : 'Contact Support & Managers', hash: 'contacts' },
       ]

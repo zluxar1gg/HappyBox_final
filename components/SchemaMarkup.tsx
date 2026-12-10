@@ -39,6 +39,7 @@ const PAGES_WITH_BREADCRUMBS_COMPONENT = new Set([
   "weidian",
   "inspection",
   "warehousing",
+  "about",
 ]);
 
 const ALL_AREA_SERVED = [
@@ -142,9 +143,24 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
     ],
   };
 
-  // 2. Service Schema (For service, marketplace & destination pages using unified SEO meta)
+  // 2. Service or AboutPage Schema
   let serviceSchema: Record<string, any> | null = null;
-  if (
+  let aboutPageSchema: Record<string, any> | null = null;
+  if (currentPage === "about" && seoMap.about) {
+    const meta = getSeoMeta(language, "about");
+    aboutPageSchema = {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      name: meta.title,
+      description: meta.description,
+      url: `${BASE_URL}${prefix}/about`,
+      mainEntity: {
+        "@type": "Organization",
+        name: "HappyBox Logistics",
+        url: BASE_URL,
+      },
+    };
+  } else if (
     currentPage !== "home" &&
     currentPage !== "blog" &&
     currentPage !== "blogPost" &&
@@ -315,6 +331,7 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   }
 
   const schemas: Record<string, any>[] = [organizationSchema];
+  if (aboutPageSchema) schemas.push(aboutPageSchema);
   if (serviceSchema) schemas.push(serviceSchema);
   if (faqSchema) schemas.push(faqSchema);
   if (articleSchema) schemas.push(articleSchema);

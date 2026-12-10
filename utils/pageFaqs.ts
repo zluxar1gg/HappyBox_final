@@ -811,6 +811,52 @@ export const pageFaqs: PageFaqsStructure = {
         "answer": "Да. Мы делаем бесплатный фотоотчет входящих посылок, обеспечиваем круглосуточную охрану с видеонаблюдением 24/7 и можем бесплатно разделить крупную партию для отправки разным получателям."
       }
     ]
+  },
+  "about": {
+    "en": [
+      {
+        "question": "Can I ship orders from my own Chinese suppliers to your warehouses without using your buying service?",
+        "answer": "Yes. Our Shenzhen and Guangzhou warehouses work as receiving and consolidation hubs even if you pay your suppliers directly. We assign you warehouse IDs, check incoming boxes, take photos, consolidate items, and forward them worldwide."
+      },
+      {
+        "question": "How is your purchasing service really 0% commission?",
+        "answer": "We do not charge an agent percentage on marketplace orders from Taobao, 1688, Poizon, Pinduoduo, or Tmall. You pay the exact item price plus transparent international shipping and any optional services you request."
+      },
+      {
+        "question": "What happens if an item arrives damaged or in the wrong size at your warehouse?",
+        "answer": "Because our team inspects items inside China before dispatch, we stop the mismatch early and handle returns or exchanges with the seller for free (you only pay local China domestic return postage)."
+      },
+      {
+        "question": "What is the minimum weight you accept for shipping from China?",
+        "answer": "We ship personal parcels starting from 0.1 kg via air lanes as well as wholesale LCL ocean, rail, and TIR commercial shipments for growing brands and businesses."
+      },
+      {
+        "question": "What languages does the HappyBox support team speak and what are your hours?",
+        "answer": "Our managers communicate directly in English, Russian, Chinese, Spanish, and German. Operations in Shenzhen and Guangzhou run Monday through Saturday on China Standard Time (UTC+8)."
+      }
+    ],
+    "ru": [
+      {
+        "question": "Можно ли отправлять на ваши склады грузы от своих поставщиков без вашего выкупа?",
+        "answer": "Да. Склады в Шэньчжэне и Гуанчжоу работают и в формате 3PL-приёмки: вы получаете адреса с персональным ID, мы принимаем коробки от ваших фабрик или с самовыкупа, делаем фото, объединяем и отправляем в вашу страну."
+      },
+      {
+        "question": "Почему комиссия за выкуп составляет 0% и на чём вы зарабатываете?",
+        "answer": "Мы не берём агентский процент с цены товара на Taobao, 1688, Poizon, Pinduoduo и Tmall. Клиент оплачивает стоимость товара у продавца и международную доставку по согласованному тарифу."
+      },
+      {
+        "question": "Что будет, если продавец пришлёт брак или перепутает размер?",
+        "answer": "Склад фиксирует ошибку до отправки из Китая на этапе фотопроверки. Мы бесплатно оформляем возврат или обмен продавцу внутри Китая, а вы оплачиваете только внутреннюю китайскую пересылку по тарифу курьерской службы."
+      },
+      {
+        "question": "С каким минимальным весом вы работаете?",
+        "answer": "Принимаем как небольшие личные посылки от 0.1 кг на авиадоставку, так и сборные морские, ЖД и коммерческие партии TIR для магазинов и бизнеса."
+      },
+      {
+        "question": "На каких языках отвечает поддержка и по какому графику работает склад?",
+        "answer": "Менеджеры общаются на русском, английском, китайском, испанском и немецком языках. Команда и склады в Шэньчжэне и Гуанчжоу работают с понедельника по субботу по времени Китая (UTC+8)."
+      }
+    ]
   }
 },
   blogPosts: {
