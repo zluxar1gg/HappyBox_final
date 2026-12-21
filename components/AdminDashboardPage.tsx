@@ -610,9 +610,17 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       c.clientCode.toLowerCase().includes(q) ||
       c.email.toLowerCase().includes(q) ||
       (c.fullName && c.fullName.toLowerCase().includes(q)) ||
-      (c.phone && c.phone.includes(q))
+      (c.phone && c.phone.includes(q)) ||
+      (c.telegram && c.telegram.toLowerCase().includes(q))
     );
   });
+
+  const getTelegramLink = (raw?: string): { label: string; url: string } | null => {
+    if (!raw) return null;
+    const cleaned = raw.trim().replace(/^https?:\/\/t\.me\//i, '').replace(/^@+/, '').split(/[/?#]/)[0];
+    if (!/^[A-Za-z0-9_]{3,64}$/.test(cleaned)) return null;
+    return { label: `@${cleaned}`, url: `https://t.me/${cleaned}` };
+  };
 
   // Clients with arrived parcels ready for consolidation
   const clientsReadyForConsolidation = clientsList.filter((c) => c.arrivedParcelsCount > 0);
@@ -1404,7 +1412,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   <thead>
                     <tr className="bg-gray-100/70 border-b border-gray-200 text-gray-500 font-extrabold uppercase tracking-wider text-[11px]">
                       <th className="py-3 px-4">{isRu ? 'Китайский трек' : 'China Tracking'}</th>
+                      <th className="py-3 px-4 whitespace-nowrap">{isRu ? 'Дата внесения' : 'Added'}</th>
                       <th className="py-3 px-4">{isRu ? 'Клиент' : 'Client'}</th>
+                      <th className="py-3 px-4">{isRu ? 'Контакт' : 'Contact'}</th>
                       <th className="py-3 px-4">{isRu ? 'Описание товара' : 'Product'}</th>
                       <th className="py-3 px-4">{isRu ? 'Склад' : 'Warehouse'}</th>
                       <th className="py-3 px-4">{isRu ? 'Статус' : 'Status'}</th>
@@ -1415,7 +1425,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   <tbody className="divide-y divide-gray-100">
                     {filteredParcels.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-12 text-center text-gray-400">
+                        <td colSpan={9} className="py-12 text-center text-gray-400">
                           {isRu ? 'Посылки не найдены' : 'No parcels found'}
                         </td>
                       </tr>
@@ -1425,12 +1435,31 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         const matchedUser = users.find(
                           (u) => u.clientCode.toUpperCase() === parcel.clientCode.toUpperCase()
                         );
+                        const createdDate = parcel.createdAt ? new Date(parcel.createdAt) : null;
+                        const isValidDate = createdDate && !Number.isNaN(createdDate.getTime());
+                        const rawPhone = matchedUser?.phone ? matchedUser.phone.replace(/[^0-9]/g, '') : '';
+                        const waUrl = rawPhone ? `https://wa.me/${rawPhone}` : null;
+                        const tgInfo = getTelegramLink(matchedUser?.telegram);
 
                         return (
                           <tr key={parcel.id} className="hover:bg-blue-50/40 transition-colors">
                             {/* Tracking */}
-                            <td className="py-3.5 px-4 font-mono font-bold text-brand-dark">
+                            <td className="py-3.5 px-4 font-mono font-bold text-brand-dark whitespace-nowrap">
                               {parcel.inboundTracking}
+                            </td>
+
+                            {/* Date Added */}
+                            <td className="py-3.5 px-4 whitespace-nowrap text-[11px] text-gray-600 font-semibold">
+                              {isValidDate ? (
+                                <div className="leading-tight">
+                                  <div>{createdDate.toLocaleDateString(isRu ? 'ru-RU' : 'en-GB')}</div>
+                                  <div className="text-[10px] text-gray-400 font-normal">
+                                    {createdDate.toLocaleTimeString(isRu ? 'ru-RU' : 'en-GB', { hour: '2-digit', minute: '2-digit' })}
+                                  </div>
+                                </div>
+                              ) : (
+                                <span className="text-gray-300">-</span>
+                              )}
                             </td>
 
                             {/* Client */}
@@ -1442,6 +1471,59 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                 <span className="text-gray-500 text-[11px] truncate max-w-[120px] inline-block align-bottom">
                                   {matchedUser.fullName || matchedUser.email}
                                 </span>
+                              )}
+                            </td>
+
+                            {/* Contact */}
+                            <td className="py-3.5 px-4 whitespace-nowrap text-[11px]">
+                              {matchedUser ? (
+                                <div className="space-y-0.5 leading-snug">
+                                  {matchedUser.phone && (
+                                    <div className="flex items-center gap-1.5">
+                                      <span className="font-semibold text-brand-dark">{matchedUser.phone}</span>
+                                      {waUrl && (
+                                        <a
+                                          href={waUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="text-emerald-600 hover:text-emerald-700 transition-colors"
+                                          title="WhatsApp"
+                                        >
+                                          <MessageCircle size={13} />
+                                        </a>
+                                      )}
+                                    </div>
+                                  )}
+                                  {tgInfo && (
+                                    <div>
+                                      <a
+                                        href={tgInfo.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 text-sky-600 hover:text-sky-700 font-semibold transition-colors"
+                                        title="Telegram"
+                                      >
+                                        <Send size={11} />
+                                        <span>{tgInfo.label}</span>
+                                      </a>
+                                    </div>
+                                  )}
+                                  {matchedUser.email && (
+                                    <div>
+                                      <a
+                                        href={`mailto:${matchedUser.email}`}
+                                        className="text-gray-500 hover:text-brand-blue transition-colors"
+                                      >
+                                        {matchedUser.email}
+                                      </a>
+                                    </div>
+                                  )}
+                                  {!matchedUser.phone && !tgInfo && !matchedUser.email && (
+                                    <span className="text-gray-300">-</span>
+                                  )}
+                                </div>
+                              ) : (
+                                <span className="text-gray-300">-</span>
                               )}
                             </td>
 
@@ -1575,6 +1657,20 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           {client.phone && (
                             <span className="text-xs text-brand-blue font-bold block mt-0.5">{client.phone}</span>
                           )}
+                          {(() => {
+                            const tgInfo = getTelegramLink(client.telegram);
+                            return tgInfo ? (
+                              <a
+                                href={tgInfo.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs text-sky-600 hover:text-sky-700 font-bold mt-0.5"
+                              >
+                                <Send size={12} />
+                                <span>{tgInfo.label}</span>
+                              </a>
+                            ) : null;
+                          })()}
                         </div>
 
                         {/* Shipping address */}
@@ -1634,6 +1730,21 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             <MessageCircle size={16} />
                           </a>
                         )}
+
+                        {(() => {
+                          const tgInfo = getTelegramLink(client.telegram);
+                          return tgInfo ? (
+                            <a
+                              href={tgInfo.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-600 transition-all cursor-pointer"
+                              title="Telegram"
+                            >
+                              <Send size={16} />
+                            </a>
+                          ) : null;
+                        })()}
                       </div>
                     </div>
                   );

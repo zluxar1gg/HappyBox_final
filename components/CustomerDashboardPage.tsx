@@ -124,6 +124,7 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
   // Edit profile details
   const [editFullName, setEditFullName] = useState(user?.fullName || '');
   const [editPhone, setEditPhone] = useState(user?.phone || '');
+  const [editTelegram, setEditTelegram] = useState(user?.telegram || '');
   const [editAddress, setEditAddress] = useState(user?.shippingAddress || '');
   const [isUpdatingProfile, setIsUpdatingProfile] = useState(false);
   const [profileSavedMsg, setProfileSavedMsg] = useState<string | null>(null);
@@ -132,6 +133,7 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
     if (user) {
       setEditFullName(user.fullName || '');
       setEditPhone(user.phone || '');
+      setEditTelegram(user.telegram || '');
       setEditAddress(user.shippingAddress || '');
     }
   }, [user]);
@@ -306,6 +308,7 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
       await updateUserProfile(user.uid, {
         fullName: editFullName.trim(),
         phone: editPhone.trim(),
+        telegram: editTelegram.trim(),
         shippingAddress: editAddress.trim()
       });
       await refreshProfile();
@@ -1981,6 +1984,20 @@ export const CustomerDashboardPage: React.FC<CustomerDashboardPageProps> = ({
                       value={editPhone}
                       onChange={(e) => setEditPhone(e.target.value)}
                       placeholder="+1 234 56789"
+                      className="w-full bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-1.5">
+                      {isRu ? 'Telegram (необязательно)' : 'Telegram (optional)'}
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={64}
+                      value={editTelegram}
+                      onChange={(e) => setEditTelegram(e.target.value)}
+                      placeholder="@username"
                       className="w-full bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 text-sm font-semibold text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all"
                     />
                   </div>

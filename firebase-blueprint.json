@@ -10,6 +10,7 @@
         "clientCode": { "type": "string", "maxLength": 32 },
         "fullName": { "type": "string", "maxLength": 150 },
         "phone": { "type": "string", "maxLength": 50 },
+        "telegram": { "type": "string", "maxLength": 64 },
         "country": { "type": "string", "maxLength": 100 },
         "city": { "type": "string", "maxLength": 100 },
         "postalCode": { "type": "string", "maxLength": 30 },

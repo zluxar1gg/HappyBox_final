@@ -8,7 +8,7 @@ import { FloatingContact } from './FloatingContact';
 import { P1688AdvancedGuide } from './P1688AdvancedGuide';
 import { Breadcrumbs } from './Breadcrumbs';
 import { MarketplaceDestinations } from './MarketplaceDestinations';
-import { Search, CreditCard, ClipboardCheck, Package, Send, ShieldCheck, ArrowRight, Percent } from 'lucide-react';
+import { Search, CreditCard, ClipboardCheck, Package, Send, ShieldCheck, Percent, AlertTriangle, BadgeCheck, Factory, ShieldAlert } from 'lucide-react';
 
 interface P1688PageProps {
   language: Language;
@@ -46,13 +46,62 @@ export const P1688Page: React.FC<P1688PageProps> = ({ language, setLanguage, onB
     const content = {
         en: {
             badge: "Sourcing & Purchasing",
-            titlePrefix: "1688 Wholesale Purchasing:",
-            titleHighlight: "Direct Factory Prices Without Markups",
-            subtitle: <>Access true factory prices. We source, negotiate, purchase, and consolidate wholesale orders from 1688.com directly at our Shenzhen and Guangzhou warehouses — no Chinese bank account, no language barrier, no middleman markup.</>,
+            titlePrefix: "1688 Sourcing Agent:",
+            titleHighlight: "Direct Wholesale Prices Without Markups",
+            subtitle: <>Access true factory prices. We source, negotiate, purchase, and consolidate wholesale orders from 1688.com directly at our Shenzhen and Guangzhou warehouses, with no Chinese bank account, no language barrier, and no middleman markup.</>,
             whyTitle: "1688 vs Alibaba: Which Platform is Better for Sourcing?",
-            whyText1: "Most international buyers default to Alibaba. That's exactly why Alibaba prices are higher — the platform is built for export, with margins baked in at every level. 1688.com is China's domestic wholesale marketplace where the same factories sell to Chinese businesses at real factory prices.",
-            whyText2: "The difference is significant. The same product that costs $8 on Alibaba often costs $3–5 on 1688. The catch: the platform is entirely in Chinese, sellers only accept Chinese payment methods (Alipay, domestic bank transfer), and most only ship within Mainland China.",
-            whyText3: "HappyBox bridges that gap. We act as your professional 1688 buying agent — handling the language, the payments, the quality checks, and the consolidation at our Shenzhen and Guangzhou warehouses before your goods ship internationally.",
+            whyText1: "Most international buyers default to Alibaba. That's exactly why Alibaba prices are higher: the platform is built for export, with margins baked in at every level. 1688.com is China's domestic wholesale marketplace where the same factories sell to Chinese businesses at local prices.",
+            whyText2: "The difference is significant. The same item is often 20-40% cheaper on 1688 (for example, $8 on Alibaba vs $3-5 on 1688). The catch: the platform is entirely in Chinese, sellers only accept Chinese payment methods (Alipay, domestic bank transfer), and most only ship within Mainland China.",
+            whyText3: "HappyBox bridges that gap. As your 1688 sourcing agent, we handle supplier checks, Chinese negotiation, local RMB payment, QC inspection, and consolidation in Shenzhen and Guangzhou before international shipping.",
+            factsTitle: "1688 in Numbers: How to Spot Real Factories and Avoid Costly Traps",
+            factsSubtitle: "Key facts most first-time overseas buyers miss when switching from Alibaba to 1688.com.",
+            stats: [
+                { value: "~1.07M", label: "Active merchants", note: "Over 1M paying corporate members" },
+                { value: "600,000+", label: "Registered factories", note: "Roughly 10% of all factories in China and 1/3 of large-scale manufacturers" },
+                { value: "20-40%", label: "Typical price gap", note: "Lower domestic pricing compared with matching Alibaba listings" }
+            ],
+            badgesTitle: "3 Supplier Badges on 1688 (Don't Confuse Them)",
+            badges: [
+                {
+                    icon: BadgeCheck,
+                    zh: "诚信通",
+                    name: "Chengxin Tong (Basic)",
+                    desc: "Paid entry membership that confirms a registered Chinese business license only. It does not prove the seller is a factory; many are small trading offices.",
+                    tone: "border-gray-200 bg-gray-50 text-gray-700"
+                },
+                {
+                    icon: ShieldCheck,
+                    zh: "实力商家",
+                    name: "Power Merchant",
+                    desc: "Higher vetting tier checking annual turnover, warehouse stock, fulfillment speed, and repeat buyer metrics.",
+                    tone: "border-brand-blue/25 bg-brand-light/40 text-brand-dark"
+                },
+                {
+                    icon: Factory,
+                    zh: "超级工厂",
+                    name: "Super Factory",
+                    desc: "Top tier with on-site third-party audits (such as SGS) covering machinery, production capacity, and revenue. Best fit for OEM/ODM and bulk orders.",
+                    tone: "border-brand-yellow/60 bg-brand-yellow/15 text-brand-dark"
+                }
+            ],
+            trapsTitle: "3 Real Risks When Buying Overseas Without a Local Agent",
+            traps: [
+                {
+                    icon: AlertTriangle,
+                    title: "The ¥1 SKU Bait-and-Switch",
+                    desc: "A listing headline shows ¥1, but that price only applies to a tiny accessory or spare part. Selecting the actual product SKU can cost 4x more."
+                },
+                {
+                    icon: ShieldAlert,
+                    title: "Golden Sample vs. Mass Batch",
+                    desc: "A sample can arrive in thick fabric or clean plastic while bulk production drops to cheaper materials. Physical inspection in China before dispatch is the only practical safeguard."
+                },
+                {
+                    icon: ShieldCheck,
+                    title: "No International Buyer Protection",
+                    desc: "Unlike Alibaba Trade Assurance, 1688 disputes operate strictly in Chinese under domestic law for local entities. Overseas buyers without an agent have no escrow safety net."
+                }
+            ],
             processTitle: "How It Works: 5 Steps from Factory Sourcing to Final Delivery",
             process: [
                 {
@@ -94,13 +143,62 @@ export const P1688Page: React.FC<P1688PageProps> = ({ language, setLanguage, onB
         },
         ru: {
             badge: "Сорсинг и Выкуп",
-            titlePrefix: "Закупки на 1688.com:",
-            titleHighlight: "прямые цены внутреннего рынка Китая",
+            titlePrefix: "Посредник 1688:",
+            titleHighlight: "оптовые закупки с фабрик Китая без наценки",
             subtitle: <>Получите доступ к реальным заводским ценам. Мы находим товары, ведем переговоры, выкупаем и консолидируем ваши оптовые заказы с 1688.com на складе в Шэньчжэне и Гуанчжоу. Вам не нужны китайский банковский счет, знание языка или переплаты посредникам.</>,
             whyTitle: "1688 или Alibaba: где выгоднее заказывать товар для бизнеса?",
-            whyText1: "Большинство международных покупателей по привычке идут на Alibaba. Именно поэтому цены там выше: платформа создана для экспорта, и в стоимость каждого товара уже заложены наценки на всех уровнях. 1688.com — это внутренний оптовый маркетплейс Китая, где те же заводы продают товары китайским компаниям по «своим» ценам.",
-            whyText2: "Разница колоссальна. Товар, который стоит $8 на Alibaba, на 1688 часто обходится в $3–5. Единственная сложность: платформа полностью на китайском, продавцы принимают только внутренние способы оплаты (Alipay, китайские карты) и отправляют товары только внутри страны.",
-            whyText3: "HappyBox убирает эти барьеры. Мы выступаем вашим профессиональным агентом: берем на себя общение, оплату, проверку качества и консолидацию груза на нашем складе в Шэньчжэне и Гуанчжоу перед отправкой в вашу страну.",
+            whyText1: "Большинство международных покупателей по привычке идут на Alibaba. Именно поэтому цены там выше: платформа создана для экспорта, и в стоимость каждого товара уже заложены наценки на всех уровнях. 1688.com это внутренний оптовый маркетплейс Китая, где те же заводы продают товары китайским компаниям по локальным ценам.",
+            whyText2: "Разница заметная: те же позиции на 1688 обычно на 20-40% дешевле (например, товар за $8 на Alibaba часто стоит $3-5 на 1688). Единственная сложность: платформа полностью на китайском, продавцы принимают только внутренние способы оплаты (Alipay, китайские карты) и отправляют товары только внутри страны.",
+            whyText3: "HappyBox убирает эти барьеры. Как ваш посредник 1688, мы берем на себя проверку поставщика, переговоры, оплату, контроль качества и консолидацию на складе в Шэньчжэне и Гуанчжоу перед международной отправкой.",
+            factsTitle: "1688 в цифрах: как отличить настоящую фабрику от перекупа",
+            factsSubtitle: "Детали, на которые редко обращают внимание при первом переходе с Alibaba на 1688.com.",
+            stats: [
+                { value: "~1,07 млн", label: "Активных продавцов", note: "Более 1 млн платящих корпоративных участников" },
+                { value: "600 000+", label: "Фабрик на площадке", note: "Примерно 10% всех фабрик Китая и около трети крупных производств" },
+                { value: "20-40%", label: "Разница в цене", note: "Ниже внутренних цен по сравнению с похожими карточками на Alibaba" }
+            ],
+            badgesTitle: "3 значка проверки продавца на 1688 (важно не путать)",
+            badges: [
+                {
+                    icon: BadgeCheck,
+                    zh: "诚信通",
+                    name: "Chengxin Tong (базовый)",
+                    desc: "Базовая платная подписка: подтверждает только наличие китайской лицензии. Это не гарантия, что перед вами фабрика; часто это обычный торговый посредник.",
+                    tone: "border-gray-200 bg-gray-50 text-gray-700"
+                },
+                {
+                    icon: ShieldCheck,
+                    zh: "实力商家",
+                    name: "Power Merchant",
+                    desc: "Усиленная проверка оборота, реальных остатков на складе, скорости отгрузки и репутации среди повторных покупателей.",
+                    tone: "border-brand-blue/25 bg-brand-light/40 text-brand-dark"
+                },
+                {
+                    icon: Factory,
+                    zh: "超级工厂",
+                    name: "Super Factory",
+                    desc: "Высший уровень с выездным аудитом (например, SGS) оборудования, мощностей и выручки. Лучший выбор под OEM/ODM и крупные партии.",
+                    tone: "border-brand-yellow/60 bg-brand-yellow/15 text-brand-dark"
+                }
+            ],
+            trapsTitle: "3 реальные ловушки при закупке на 1688 без агента в Китае",
+            traps: [
+                {
+                    icon: AlertTriangle,
+                    title: "Ловушка «¥1 на обложке»",
+                    desc: "В карточке показана минимальная цена ¥1, но она относится к мелкому аксессуару или запчасти. Нужный вариант в списке SKU часто стоит в 4 раза дороже."
+                },
+                {
+                    icon: ShieldAlert,
+                    title: "Образец против серийной партии",
+                    desc: "Образец приезжает из плотного материала, а в массовой партии качество заметно падает. Защищает только физическая проверка на складе в Китае до вывоза."
+                },
+                {
+                    icon: ShieldCheck,
+                    title: "Нет международной защиты сделки",
+                    desc: "В отличие от Trade Assurance на Alibaba, споры на 1688 идут только на китайском и только для локальных юрлиц. Для иностранного покупателя без агента защиты нет."
+                }
+            ],
             processTitle: "5 этапов поставки: как мы ведем ваш заказ от завода до склада",
             process: [
                 {
@@ -191,6 +289,78 @@ export const P1688Page: React.FC<P1688PageProps> = ({ language, setLanguage, onB
                             <p>{t.whyText1}</p>
                             <p>{t.whyText2}</p>
                             <p className="font-bold text-brand-dark text-xl mt-8">{t.whyText3}</p>
+                        </div>
+                    </div>
+
+                    <div className="max-w-6xl mx-auto mb-20">
+                        <div className="text-center max-w-3xl mx-auto mb-10">
+                            <h2 className="text-2xl md:text-3xl font-extrabold text-brand-dark mb-3 tracking-tight">
+                                {t.factsTitle}
+                            </h2>
+                            <p className="text-base md:text-lg text-gray-600 font-medium leading-relaxed">
+                                {t.factsSubtitle}
+                            </p>
+                        </div>
+
+                        <div className="grid sm:grid-cols-3 gap-5 mb-12">
+                            {t.stats.map((stat, idx) => (
+                                <div key={idx} className="bg-cream/60 border border-gray-200/80 rounded-[28px] p-6 text-center">
+                                    <div className="text-3xl md:text-4xl font-black text-brand-blue tracking-tight mb-1">
+                                        {stat.value}
+                                    </div>
+                                    <div className="font-bold text-brand-dark text-base mb-1.5">
+                                        {stat.label}
+                                    </div>
+                                    <p className="text-sm text-gray-600 font-medium leading-snug">
+                                        {stat.note}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="mb-12">
+                            <h3 className="text-xl md:text-2xl font-extrabold text-brand-dark mb-6 text-center tracking-tight">
+                                {t.badgesTitle}
+                            </h3>
+                            <div className="grid md:grid-cols-3 gap-5">
+                                {t.badges.map((badge, idx) => (
+                                    <div key={idx} className={`rounded-[28px] border p-6 flex flex-col ${badge.tone}`}>
+                                        <div className="flex items-center gap-3 mb-3">
+                                            <div className="w-10 h-10 rounded-xl bg-white shadow-xs flex items-center justify-center text-brand-blue shrink-0">
+                                                <badge.icon size={20} />
+                                            </div>
+                                            <div>
+                                                <div className="text-xs font-black tracking-wider text-brand-blue">{badge.zh}</div>
+                                                <div className="font-extrabold text-base text-brand-dark leading-tight">{badge.name}</div>
+                                            </div>
+                                        </div>
+                                        <p className="text-sm md:text-base text-gray-700 font-medium leading-relaxed">
+                                            {badge.desc}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="bg-gray-50 border border-gray-200/80 rounded-[32px] p-6 md:p-8">
+                            <h3 className="text-xl md:text-2xl font-extrabold text-brand-dark mb-6 text-center tracking-tight">
+                                {t.trapsTitle}
+                            </h3>
+                            <div className="grid md:grid-cols-3 gap-6">
+                                {t.traps.map((trap, idx) => (
+                                    <div key={idx} className="bg-white rounded-2xl border border-gray-100 p-5 shadow-xs">
+                                        <div className="w-10 h-10 rounded-xl bg-brand-yellow/25 text-brand-dark flex items-center justify-center mb-3">
+                                            <trap.icon size={20} />
+                                        </div>
+                                        <h4 className="font-bold text-base text-brand-dark mb-2 leading-snug">
+                                            {trap.title}
+                                        </h4>
+                                        <p className="text-sm text-gray-600 font-medium leading-relaxed">
+                                            {trap.desc}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
 

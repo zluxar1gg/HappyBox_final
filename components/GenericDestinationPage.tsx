@@ -37,6 +37,7 @@ export const GenericDestinationPage: React.FC<GenericDestinationPageProps> = ({
     'georgia': { en: 'Georgia', ru: 'Грузию' },
     'israel': { en: 'Israel', ru: 'Израиль' },
     'australia': { en: 'Australia', ru: 'Австралию' },
+    'uk': { en: 'the UK', ru: 'Великобританию' },
   };
 
   const name = destinations[countryId]?.[language] || countryId;

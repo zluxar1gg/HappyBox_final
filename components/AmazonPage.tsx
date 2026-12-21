@@ -48,8 +48,8 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
     const content = {
         en: {
             badge: "Amazon FBA USA Logistics",
-            titlePrefix: "Send Inventory from Chinese Factories to ",
-            titleHighlight: "US Amazon Warehouses",
+            titlePrefix: "Amazon FBA Prep Center China & ",
+            titleHighlight: "DDP Shipping to US Warehouses",
             titleSuffix: "",
             subtitle: "Scale your US Amazon business without the logistics headache. We provide a specialized \"Factory-to-FBA\" bridge with professional prep and guaranteed customs clearance.",
             
@@ -75,7 +75,7 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
 
             fearsTitle: "Avoiding Inbound Rejections, ISF 10+2 & Section 301 Duty Surprises",
             fears: [
-                { q: "What if my shipment is rejected?", a: "We have a 0% rejection rate. We know the height, weight, and labeling rules for every US hub." },
+                { q: "What if my shipment is rejected?", a: "We check carton weight, height, poly-bagging, and FNSKU labels against each US fulfillment center's specs before dispatch to minimize rejection risk." },
                 { q: "What about customs duties?", a: "We handle the ISF 10+2 filing and all Section 301 tariffs. No surprise bills from CBP." },
                 { q: "Am I too small?", a: "We support growing brands. No massive minimums - start small and scale." }
             ],
@@ -195,17 +195,17 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
         },
         ru: {
             badge: "Логистика Amazon FBA США",
-            titlePrefix: "Отправка товаров с китайских фабрик на ",
-            titleHighlight: "склады Амазон в США",
+            titlePrefix: "Преп-центр Amazon FBA в Китае и ",
+            titleHighlight: "доставка DDP на склады США",
             titleSuffix: "",
             subtitle: "Масштабируйте свой бизнес на Amazon в США без головной боли с логистикой. Мы предоставляем специализированный мост \"Фабрика - FBA\" с профессиональным препом и гарантированным таможенным оформлением.",
             
             seamlessTitle: "Приёмка в хабах ONT8, FTW1, CLT2 и JFK8 с растаможкой под ключ",
-            seamlessText: <>Независимо того, назначен ли ваш инвентарь на ONT8, FTW1, CLT2 или JFK8, HappyBox организует {renderLink('usa', 'DDP-доставку из Китая в США')}, гарантируя прибытие товаров вовремя и в полном соответствии со строгими политиками приема Amazon.</>,
+            seamlessText: <>Независимо от того, назначен ли ваш инвентарь на ONT8, FTW1, CLT2 или JFK8, HappyBox организует {renderLink('usa', 'DDP-доставку из Китая в США')}, гарантируя прибытие товаров вовремя и в полном соответствии со строгими политиками приема Amazon.</>,
             ddpTitle: "DDP (Delivered Duty Paid)",
             ddpText: "Единая цена, которая покрывает всё - фрахт, таможенные бонды, подачу ISF и все импортные пошлины США.",
             minWeightTitle: "Минимум от 0.1 кг",
-            minWeightText: "Независимо того, запускаете ли вы образец PL (Private Label) или пополняете запасы в 40-футовом контейнере, мы поможем.",
+            minWeightText: "Независимо от того, запускаете ли вы образец PL (Private Label) или пополняете запасы в 40-футовом контейнере, мы поможем.",
 
             ratesTitle: "Стоимость и сроки перевозки: авиа от $10/кг и море от $1.2/кг",
             ratesAir: { method: "Авиадоставка", price: "От $10/кг", time: "5-9 дней", bestFor: "Срочные пополнения и запуски" },
@@ -222,7 +222,7 @@ export const AmazonPage: React.FC<AmazonPageProps> = ({ language, setLanguage, o
 
             fearsTitle: "Оформление ISF 10+2, пошлины Section 301 и работа с малыми партиями",
             fears: [
-                { q: "А если мою отправку отклонят?", a: "У нас 0% отказов. Мы знаем правила по высоте, весу и маркировке для каждого хаба в США." },
+                { q: "А если мою отправку отклонят?", a: "До отправки мы сверяем вес, высоту коробок, упаковку и этикетки FNSKU с требованиями конкретного хаба в США, чтобы свести риск отказа к минимуму." },
                 { q: "Что с таможенными пошлинами?", a: "Мы занимаемся подачей ISF 10+2 и всеми тарифами Section 301. Никаких неожиданных счетов от CBP." },
                 { q: "Я слишком маленький селлер?", a: "Мы поддерживаем растущие бренды. Нет огромных минимумов - начинайте с малого и масштабируйтесь." }
             ],

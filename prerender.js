@@ -9,6 +9,7 @@ const routesToPrerender = [
   '/usa', '/ru/usa',
   '/uae', '/ru/uae',
   '/eu', '/ru/eu',
+  '/uk', '/ru/uk',
   '/russia', '/ru/russia',
   '/canada', '/ru/canada',
   '/destinations', '/ru/destinations',

@@ -88,6 +88,52 @@ export const pageFaqs: PageFaqsStructure = {
       }
     ]
   },
+  "uk": {
+    "en": [
+      {
+        "question": "Do I need a GB EORI number or UK VAT registration to ship with you?",
+        "answer": "Not on our DDP service. We handle HMRC clearance and pay import duties and 20% VAT upfront on your behalf. If you are a UK business that wants to reclaim import VAT through Postponed VAT Accounting (PVA), we can clear under your own GB EORI and VAT number instead."
+      },
+      {
+        "question": "How does the £135 import threshold work in the UK?",
+        "answer": "Orders under £135 are subject to UK VAT at checkout rather than standard customs duty at the border. For commercial orders and consolidated shipments above £135, both UK Global Tariff duty (depends on HS code) and 20% import VAT apply. Under DDP, we calculate and include all of it in your quote."
+      },
+      {
+        "question": "What is the minimum weight or volume for UK shipping?",
+        "answer": "Air shipping starts from 0.1 kg, so private orders from Poizon, Pinduoduo, or Weidian are welcome alongside commercial stock. Sea LCL typically starts from 1 CBM (around 50-100 kg depending on density)."
+      },
+      {
+        "question": "What if goods arrive damaged or go missing in transit?",
+        "answer": "We offer optional All-Risk transit insurance covering 100% of declared value from our Shenzhen warehouse to your UK delivery address. Checking goods before dispatch with QC photos also catches factory defects while they can still be refunded locally."
+      },
+      {
+        "question": "How do Chinese holidays or Channel delays affect UK delivery?",
+        "answer": "Chinese New Year and Golden Week pause factory production and tighten air and sea capacity. On rail + road routes, EU-to-UK border checks at Dover or Eurotunnel can add 1-2 days during peak weeks, so we build buffer time into every schedule."
+      }
+    ],
+    "ru": [
+      {
+        "question": "Нужен ли мне номер GB EORI или регистрация VAT для отправки?",
+        "answer": "Для доставки DDP не нужны. Мы проводим очистку в HMRC и оплачиваем пошлины и VAT 20% заранее. Если вы британское юрлицо и хотите учитывать НДС через Postponed VAT Accounting (PVA), можем оформить партию на ваш собственный GB EORI."
+      },
+      {
+        "question": "Как работает порог £135 в Великобритании?",
+        "answer": "Для заказов стоимостью до £135 обычно не начисляется стандартная таможенная пошлина, но действует VAT. Для коммерческих и консолидированных партий свыше £135 применяются и пошлина UK Global Tariff (зависит от кода товара), и VAT 20%. На тарифе DDP всё это уже посчитано в итоговой цене."
+      },
+      {
+        "question": "Какой минимальный вес или объём для отправки в Британию?",
+        "answer": "Авиа отправляем от 0.1 кг, поэтому принимаем и личные заказы с Poizon, Pinduoduo или Weidian, и оптовые партии. Сборное море LCL обычно считается от 1 CBM (примерно 50-100 кг в зависимости от плотности)."
+      },
+      {
+        "question": "Что если груз повредится или потеряется в пути?",
+        "answer": "Доступна страховка All-Risk на 100% заявленной стоимости груза от нашего склада в Шэньчжэне до двери в Великобритании. А предварительный фотоотчёт помогает отсеять фабричный брак ещё до вылета."
+      },
+      {
+        "question": "Влияют ли китайские праздники и пробки в Дувре на сроки?",
+        "answer": "Во время Китайского Нового года и Золотой недели фабрики останавливают отгрузки, а ставки на авиа и море растут. На комбинированном маршруте ж/д + авто в пиковые недели переправа через Ла-Манш может добавить 1-2 дня, и мы заранее закладываем это в расчёт."
+      }
+    ]
+  },
   "uae": {
     "en": [
       {
@@ -590,7 +636,7 @@ export const pageFaqs: PageFaqsStructure = {
     "en": [
       {
         "question": "What if my shipment is rejected?",
-        "answer": "We have a 0% rejection rate. We know the height, weight, and labeling rules for every US hub."
+        "answer": "We check carton weight, height, poly-bagging, and FNSKU labels against each US fulfillment center's specs before dispatch to minimize rejection risk."
       },
       {
         "question": "What about customs duties?",
@@ -604,7 +650,7 @@ export const pageFaqs: PageFaqsStructure = {
     "ru": [
       {
         "question": "А если мою отправку отклонят?",
-        "answer": "У нас 0% отказов. Мы знаем правила по высоте, весу и маркировке для каждого хаба в США."
+        "answer": "До отправки мы сверяем вес, высоту коробок, упаковку и этикетки FNSKU с требованиями конкретного хаба в США, чтобы свести риск отказа к минимуму."
       },
       {
         "question": "Что с таможенными пошлинами?",

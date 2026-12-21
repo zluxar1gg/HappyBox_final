@@ -179,13 +179,16 @@ export async function resetUserPassword(email: string, langCode: string = 'ru'):
   await sendPasswordResetEmail(auth, email.trim());
 }
 
-// Update profile details (address, phone, name)
+// Update profile details (address, phone, telegram, name)
 export async function updateUserProfile(
   uid: string, 
-  updates: Partial<Pick<UserProfile, 'fullName' | 'phone' | 'shippingAddress'>>
+  updates: Partial<Pick<UserProfile, 'fullName' | 'phone' | 'telegram' | 'shippingAddress'>>
 ): Promise<void> {
   const userDocRef = doc(db, 'users', uid);
   const finalUpdates: any = { ...updates };
+  if (typeof updates.telegram === 'string') {
+    finalUpdates.telegram = updates.telegram.trim().slice(0, 64);
+  }
 
   if (updates.fullName && updates.fullName.trim()) {
     try {

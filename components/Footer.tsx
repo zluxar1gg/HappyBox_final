@@ -144,6 +144,7 @@ export const Footer: React.FC<FooterProps> = ({ language }) => {
         { label: isRu ? 'США' : 'USA', path: '/usa' },
         { label: isRu ? 'ОАЭ (Дубай)' : 'UAE (Dubai)', path: '/uae' },
         { label: isRu ? 'Европа' : 'Europe', path: '/eu' },
+        { label: isRu ? 'Великобритания' : 'UK', path: '/uk' },
         { label: isRu ? 'Россия' : 'Russia', path: '/russia' },
         { label: isRu ? 'Канада' : 'Canada', path: '/canada' },
         { label: isRu ? 'Австралия' : 'Australia', path: '/australia' },

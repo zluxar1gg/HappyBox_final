@@ -538,6 +538,25 @@
     <lastmod>2026-11-21</lastmod>
   </url>
 
+  <url>
+    <loc>https://happyboxlogistics.com/uk</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happyboxlogistics.com/uk" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://happyboxlogistics.com/ru/uk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyboxlogistics.com/uk" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://happyboxlogistics.com/ru/uk</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://happyboxlogistics.com/uk" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://happyboxlogistics.com/ru/uk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://happyboxlogistics.com/uk" />
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+
   <!-- Blog Articles -->
   <url>
     <loc>https://happyboxlogistics.com/blog/how-to-ship-from-pinduoduo-to-dubai-uae</loc>

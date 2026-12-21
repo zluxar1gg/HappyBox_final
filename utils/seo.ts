@@ -5,6 +5,7 @@ export type PageType =
   | 'home'
   | 'usa'
   | 'eu'
+  | 'uk'
   | 'uae'
   | 'russia'
   | 'taobao'
@@ -59,6 +60,16 @@ export const seoMap: Record<string, { title: Record<Language, string>; desc: Rec
       ru: 'Надежная доставка грузов и посылок из Китая в страны ЕС (Германия, Франция, Польша и др.). Все пошлины и НДС (VAT) включены в DDP тариф. Склад в Шэньчжэне.',
     },
   },
+  uk: {
+    title: {
+      en: 'China to UK Shipping: DDP Air, Rail & Sea from 0.1 kg',
+      ru: 'Доставка из Китая в Великобританию: DDP авиа, ж/д и море',
+    },
+    desc: {
+      en: 'DDP shipping from China to the UK from 0.1 kg. Air from €9/kg (6-10d), rail from €2.5/kg, sea from €1.1/kg. HMRC customs, GB EORI & 20% VAT handled.',
+      ru: 'Доставка из Китая в Великобританию под ключ от 0.1 кг. Авиа от €9/кг (6-10 дн.), ж/д от €2.5/кг, море от €1.1/кг. Растаможка HMRC, GB EORI и VAT 20%.',
+    },
+  },
   uae: {
     title: {
       en: 'China to UAE Shipping: DDP Air & Ocean Freight from 0.1 kg',
@@ -91,12 +102,12 @@ export const seoMap: Record<string, { title: Record<Language, string>; desc: Rec
   },
   amazon: {
     title: {
-      en: 'Shipping from China to Amazon FBA USA: DDP Air & Sea',
-      ru: 'Доставка из Китая на Amazon FBA США: тарифы DDP от 0.1 кг',
+      en: 'Amazon FBA Prep Center China & DDP Freight to USA',
+      ru: 'Преп-центр и доставка Amazon FBA США из Китая (DDP)',
     },
     desc: {
-      en: 'Send inventory from Chinese factories to US Amazon warehouses from 0.1 kg. Air from $10/kg (5–9 days), sea from $1.2/kg, Matson 12–15 days, FNSKU prep & ISF.',
-      ru: 'Отправка грузов с фабрик Китая на склады Амазон в США: авиа от $10/кг за 5–9 дней, море от $1.2/кг, Matson 12–15 дней. Преп в Шэньчжэне, FNSKU и ISF 10+2.',
+      en: 'China freight forwarder & FBA prep center in Shenzhen. FNSKU labeling, QC, ISF 10+2 & DDP shipping to US Amazon hubs. Air $10/kg, sea $1.2/kg.',
+      ru: 'Преп-центр Amazon FBA в Шэньчжэне и доставка DDP в США: авиа от $10/кг (5-9 дн.), море от $1.2/кг, Matson 12-15 дн., маркировка FNSKU и ISF 10+2.',
     },
   },
   'amazon-canada': {
@@ -111,12 +122,12 @@ export const seoMap: Record<string, { title: Record<Language, string>; desc: Rec
   },
   '1688': {
     title: {
-      en: '1688 Buying Agent: Wholesale Sourcing from China (0% Fee)',
+      en: '1688 Sourcing Agent: Wholesale Buying from China (0% Fee)',
       ru: 'Посредник 1688: выкуп оптом с фабрик Китая (0% комиссии)',
     },
     desc: {
-      en: 'Wholesale sourcing agent for 1688.com. We handle factory communication, price negotiations, secure payments, batch QC inspection, and global freight.',
-      ru: 'Надежный посредник для закупок на 1688.com по ценам фабрик. Переговоры с поставщиками, выкуп без комиссии, проверка качества, консолидация, оплата картой РФ и доставка под ключ.',
+      en: '1688 sourcing agent with 0% commission. We verify Super Factory badges, check stock, run photo QC in Shenzhen, and ship consolidated cargo DDP.',
+      ru: 'Посредник 1688 без комиссии (0%). Проверка фабрик и значков, выкуп с оплатой картой РФ, фотоотчёт в Шэньчжэне и доставка под ключ.',
     },
   },
   alibaba: {

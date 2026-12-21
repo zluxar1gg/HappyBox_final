@@ -14,6 +14,7 @@ interface SchemaMarkupProps {
 const PAGES_WITH_BREADCRUMBS_COMPONENT = new Set([
   "usa",
   "eu",
+  "uk",
   "uae",
   "russia",
   "amazon",
@@ -45,6 +46,7 @@ const PAGES_WITH_BREADCRUMBS_COMPONENT = new Set([
 const ALL_AREA_SERVED = [
   "US",
   "EU",
+  "GB",
   "AE",
   "RU",
   "CA",
@@ -63,6 +65,7 @@ const PAGE_AREA_SERVED: Record<string, string[]> = {
   canada: ["CA"],
   "amazon-canada": ["CA"],
   eu: ["EU"],
+  uk: ["GB"],
   uae: ["AE"],
   russia: ["RU"],
   thailand: ["TH"],

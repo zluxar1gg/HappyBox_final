@@ -30,6 +30,7 @@ export interface UserProfile {
   clientCode: string; // e.g. DK-8140 or II-8141 (Initials-Number)
   fullName: string;
   phone: string;
+  telegram?: string;
   shippingAddress: string;
   role: UserRole;
   createdAt: string;

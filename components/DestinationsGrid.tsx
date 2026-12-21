@@ -53,6 +53,15 @@ export const DestinationsGrid: React.FC<DestinationsGridProps> = ({ language, on
       flag: '🇨🇦'
     },
     {
+      id: 'uk',
+      title: isEn ? 'UK' : 'Великобритания',
+      methods: [
+        { label: isEn ? `Rail: ${from} €2.5` : `Ж/Д: ${from} €2.5`, icon: Truck },
+        { label: isEn ? `Air: ${from} €9` : `Авиа: ${from} €9`, icon: Plane },
+      ],
+      flag: '🇬🇧'
+    },
+    {
       id: 'thailand',
       title: isEn ? 'Thailand' : 'Таиланд',
       methods: [
@@ -62,15 +71,6 @@ export const DestinationsGrid: React.FC<DestinationsGridProps> = ({ language, on
       flag: '🇹🇭'
     },
     {
-      id: 'argentina',
-      title: isEn ? 'Argentina' : 'Аргентина',
-      methods: [
-        { label: isEn ? `Sea: ${from} $1.8` : `Море: ${from} $1.8`, icon: Ship },
-        { label: isEn ? `Air: ${from} $14` : `Авиа: ${from} $14`, icon: Plane },
-      ],
-      flag: '🇦🇷'
-    },
-    {
       id: 'amazon',
       title: isEn ? 'Amazon FBA USA' : 'Amazon FBA США',
       methods: [
@@ -78,6 +78,15 @@ export const DestinationsGrid: React.FC<DestinationsGridProps> = ({ language, on
         { label: isEn ? 'DDP Shipping' : 'DDP Доставка', icon: ShoppingBag },
       ],
       flag: '🇺🇸'
+    },
+    {
+      id: 'argentina',
+      title: isEn ? 'Argentina' : 'Аргентина',
+      methods: [
+        { label: isEn ? `Sea: ${from} $1.8` : `Море: ${from} $1.8`, icon: Ship },
+        { label: isEn ? `Air: ${from} $14` : `Авиа: ${from} $14`, icon: Plane },
+      ],
+      flag: '🇦🇷'
     },
     {
       id: 'amazon-canada',
@@ -210,7 +219,7 @@ export const DestinationsGrid: React.FC<DestinationsGridProps> = ({ language, on
   if (grouped) {
     const regions = [
       { id: 'americas', title: isEn ? 'USA, Canada & Argentina: Freight from China' : 'Северная и Южная Америка (США, Канада, Аргентина)', items: ['usa', 'canada', 'argentina'] },
-      { id: 'europe', title: isEn ? 'European Union, Russia & Georgia Delivery' : 'Доставка в Европу, Россию и Грузию', items: ['eu', 'russia', 'georgia'] },
+      { id: 'europe', title: isEn ? 'European Union, UK, Russia & Georgia Delivery' : 'Доставка в Европу, Великобританию, Россию и Грузию', items: ['eu', 'uk', 'russia', 'georgia'] },
       { id: 'asia', title: isEn ? 'Asia-Pacific & Oceania Shipping Lanes' : 'Логистика в Азию и Океанию (Таиланд, Индонезия, Австралия)', items: ['thailand', 'indonesia', 'australia'] },
       { id: 'mea', title: isEn ? 'Middle East & Africa Freight Corridors' : 'Ближний Восток и Африка (ОАЭ, Израиль, ЮАР)', items: ['uae', 'israel', 'south-africa'] },
       { id: 'special', title: isEn ? 'Amazon FBA Prep & Direct Fulfillment' : 'Отправка партий на склады маркетплейсов (Amazon FBA)', items: ['amazon', 'amazon-canada'] },
@@ -242,11 +251,11 @@ export const DestinationsGrid: React.FC<DestinationsGridProps> = ({ language, on
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 animate-fade-in mt-6 md:mt-8">
-      {displayedDestinations.map((dest) => {
+      {displayedDestinations.map((dest, idx) => {
         const destCard = renderCard(dest);
 
-        // Render View All right before Amazon if limit is provided
-        const viewAllCard = (limit && dest.id === 'amazon') ? (
+        // Render View All right before the last limited card so it never disappears on reorder
+        const viewAllCard = (limit && idx === displayedDestinations.length - 1) ? (
           <a 
             key="view-all"
             href={isEn ? '/destinations' : '/ru/destinations'}

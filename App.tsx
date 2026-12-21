@@ -18,6 +18,7 @@ import { QuickAccess } from './components/QuickAccess';
 import { FAQ } from './components/FAQ';
 import { UsaShippingPage } from './components/UsaShippingPage'; 
 import { EuShippingPage } from './components/EuShippingPage';
+import { UkShippingPage } from './components/UkShippingPage';
 import { UaeShippingPage } from './components/UaeShippingPage';
 import { RuShippingPage } from './components/RuShippingPage';
 import { AmazonPage } from './components/AmazonPage';
@@ -88,7 +89,7 @@ const AppContent: React.FC<{ language: Language, isBlogPost?: boolean, isNotFoun
     }
   };
 
-  const validPages: PageType[] = ['usa', 'eu', 'uae', 'russia', 'taobao', '1688', 'alibaba', 'inspection', 'warehousing', 'amazon', 'amazon-canada', 'poizon', 'tmall', 'pinduoduo', 'xianyu', 'weidian', 'blog', 'destinations', 'canada', 'thailand', 'indonesia', 'argentina', 'south-africa', 'georgia', 'israel', 'australia', 'about', 'dashboard', 'admin'];
+  const validPages: PageType[] = ['usa', 'eu', 'uk', 'uae', 'russia', 'taobao', '1688', 'alibaba', 'inspection', 'warehousing', 'amazon', 'amazon-canada', 'poizon', 'tmall', 'pinduoduo', 'xianyu', 'weidian', 'blog', 'destinations', 'canada', 'thailand', 'indonesia', 'argentina', 'south-africa', 'georgia', 'israel', 'australia', 'about', 'dashboard', 'admin'];
 
   // Determine current page from URL params
   let currentPage: PageType = 'home';
@@ -286,6 +287,7 @@ const AppContent: React.FC<{ language: Language, isBlogPost?: boolean, isNotFoun
       // Country pages return dynamically to where they came from
       if (currentPage === 'usa') return <UsaShippingPage language={language} setLanguage={setLanguage} onNavigate={handleNavigate} onBack={() => handleBack((location.state as any)?.from || 'home', (location.state as any)?.from !== 'destinations' ? 'services' : undefined)} />;
       if (currentPage === 'eu') return <EuShippingPage language={language} setLanguage={setLanguage} onNavigate={handleNavigate} onBack={() => handleBack((location.state as any)?.from || 'home', (location.state as any)?.from !== 'destinations' ? 'services' : undefined)} />;
+      if (currentPage === 'uk') return <UkShippingPage language={language} setLanguage={setLanguage} onNavigate={handleNavigate} onBack={() => handleBack((location.state as any)?.from || 'destinations')} />;
       if (currentPage === 'uae') return <UaeShippingPage language={language} setLanguage={setLanguage} onNavigate={handleNavigate} onBack={() => handleBack((location.state as any)?.from || 'home', (location.state as any)?.from !== 'destinations' ? 'services' : undefined)} />;
       if (currentPage === 'russia') return <RuShippingPage language={language} setLanguage={setLanguage} onNavigate={handleNavigate} onBack={() => handleBack((location.state as any)?.from || 'home', (location.state as any)?.from !== 'destinations' ? 'services' : undefined)} />;
       if (currentPage === 'amazon') return <AmazonPage language={language} setLanguage={setLanguage} onNavigate={handleNavigate} onBack={() => handleBack((location.state as any)?.from || 'home', (location.state as any)?.from !== 'destinations' ? 'services' : undefined)} />;

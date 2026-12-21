@@ -34,6 +34,7 @@ export const SeoBlock: React.FC<SeoBlockProps> = ({ language, onNavigate, curren
       else if (lowerText.includes('georgia') || lowerText.includes('грузи')) pageId = 'georgia';
       else if (lowerText.includes('israel') || lowerText.includes('израил')) pageId = 'israel';
       else if (lowerText.includes('australia') || lowerText.includes('австрали')) pageId = 'australia';
+      else if (lowerText.includes('united kingdom') || lowerText.includes('britain') || /\buk\b/.test(lowerText) || lowerText.includes('великобритан') || lowerText.includes('британ')) pageId = 'uk';
       
       // Services & Platforms
       else if (lowerText.includes('taobao') || lowerText.includes('таобао')) pageId = 'taobao';
